@@ -6,7 +6,7 @@ crypt-core is the shared TypeScript package at `skeleton/packages/crypt-core` th
 
 ## Tasks
 
-- [ ] 1. Scaffold the crypt-core package
+- [x] 1. Scaffold the crypt-core package
   - Create `skeleton/packages/crypt-core` with `src/`, `src/components/`, `src/state/`, `src/testing/`, `tests/`, `tests/properties/`, `tests/fixtures/`, `tests/static/`
   - Write `package.json` with subpath exports: `"."` → `src/index.ts` build output and `"./testing"` → the reference tracker (per design "Public API" and "Package layout")
   - Write `tsconfig.json` with strict mode, DOM and ES2022+ lib (WebCrypto, IndexedDB, React JSX)
@@ -14,20 +14,20 @@ crypt-core is the shared TypeScript package at `skeleton/packages/crypt-core` th
   - Create an empty `src/index.ts` barrel that will be filled in as modules land
   - _Requirements: 1.1, 2.1, 7.1 (stack constraints); design "Architecture"_
 
-- [ ] 2. Implement the errors module
-  - [ ] 2.1 Write `src/errors.ts`
+- [x] 2. Implement the errors module
+  - [x] 2.1 Write `src/errors.ts`
     - `VaultLockedError` with the identical message `'vault locked'` for every cause (wrong passphrase, corrupted ciphertext, malformed export header)
     - `VaultExorcisedError` with message `'vault exorcised'` for any post-exorcise operation
     - `ImportConflictError` for import over an existing vault with a different salt without confirmation
     - Export all three from `src/index.ts`
     - _Requirements: 3.1, 3.3, 4.3, 5.4_
 
-- [ ] 3. Implement the crypto layer
-  - [ ] 3.1 Write `src/keys.ts`
+- [x] 3. Implement the crypto layer
+  - [x] 3.1 Write `src/keys.ts`
     - `generateSalt(): Uint8Array` — exactly 16 bytes via `crypto.getRandomValues`
     - `deriveKey(passphrase, salt, iterations = 600_000): Promise<CryptoKey>` — PBKDF2-SHA256 → AES-GCM 256, `extractable: false`
     - _Requirements: 1.1, 1.2, 1.3_
-  - [ ] 3.2 Write `src/crypto.ts`
+  - [x] 3.2 Write `src/crypto.ts`
     - `SealedRecord { id, iv, ciphertext }`
     - `encryptRecord(key, id, record)` — fresh 96-bit IV, record id as AES-GCM additional data, `JSON.stringify(record)` as plaintext
     - `decryptRecord(key, sealed)` — throws `VaultLockedError` on any failure, never returns partial plaintext

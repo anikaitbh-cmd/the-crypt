@@ -1,0 +1,44 @@
+{
+  "name": "@crypt/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared encryption, storage, and disguise layer for the ghost apps. The only package that touches WebCrypto and IndexedDB.",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./testing": {
+      "types": "./src/testing/referenceTracker.ts",
+      "default": "./src/testing/referenceTracker.ts"
+    }
+  },
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "idb": "^8.0.2"
+  },
+  "peerDependencies": {
+    "react": "^18.3.1"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/react": "^16.2.0",
+    "@types/react": "^18.3.18",
+    "fake-indexeddb": "^6.0.0",
+    "fast-check": "^3.23.2",
+    "jsdom": "^25.0.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.7.3",
+    "vitest": "^4.1.12"
+  }
+}
