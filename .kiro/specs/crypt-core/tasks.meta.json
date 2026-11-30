@@ -1,5 +1,10 @@
 {
-  "pbtResults": {},
+  "pbtResults": {
+    "4.1 Write `tests/properties/keys.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796007608367
+    }
+  },
   "executionHistory": {
     "1. Scaffold the crypt-core package": [
       {
@@ -61,6 +66,99 @@
         "executionId": "c0f976d9-5ab1-446b-8ed7-bba01541fc62",
         "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
         "timestamp": 1796007410650
+      }
+    ],
+    "4.1 Write `tests/properties/keys.test.ts`": [
+      {
+        "executionId": "d47e4a25-09a8-4a50-a757-9de3f9c4b1e9",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796007536985
+      },
+      {
+        "executionId": "d47e4a25-09a8-4a50-a757-9de3f9c4b1e9",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796008837232
+      }
+    ],
+    "4.2 Write `tests/properties/crypto.test.ts`": [
+      {
+        "executionId": "d47e4a25-09a8-4a50-a757-9de3f9c4b1e9",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796007538769
+      },
+      {
+        "executionId": "d47e4a25-09a8-4a50-a757-9de3f9c4b1e9",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796008838741
+      }
+    ],
+    "4.3 Write `tests/generators.ts`": [
+      {
+        "executionId": "d47e4a25-09a8-4a50-a757-9de3f9c4b1e9",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796007540124
+      },
+      {
+        "executionId": "d47e4a25-09a8-4a50-a757-9de3f9c4b1e9",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796008840303
+      }
+    ],
+    "4. Crypto layer property tests": [
+      {
+        "executionId": "d47e4a25-09a8-4a50-a757-9de3f9c4b1e9",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796008840330
+      }
+    ],
+    "5.1 Write `src/storage.ts`": [
+      {
+        "executionId": "d47e4a25-09a8-4a50-a757-9de3f9c4b1e9",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796008841641
+      },
+      {
+        "executionId": "d47e4a25-09a8-4a50-a757-9de3f9c4b1e9",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796009702350
+      }
+    ],
+    "5.2 Write `tests/fixtures/fakeIdb.ts`": [
+      {
+        "executionId": "d47e4a25-09a8-4a50-a757-9de3f9c4b1e9",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796008843135
+      },
+      {
+        "executionId": "d47e4a25-09a8-4a50-a757-9de3f9c4b1e9",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796009703810
+      }
+    ],
+    "5. Implement the storage layer": [
+      {
+        "executionId": "d47e4a25-09a8-4a50-a757-9de3f9c4b1e9",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796009703852
+      }
+    ],
+    "6.1 Write `tests/properties/storage.test.ts`": [
+      {
+        "executionId": "d47e4a25-09a8-4a50-a757-9de3f9c4b1e9",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796009705374
+      },
+      {
+        "executionId": "d47e4a25-09a8-4a50-a757-9de3f9c4b1e9",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796009961995
+      }
+    ],
+    "6. Storage layer property tests": [
+      {
+        "executionId": "d47e4a25-09a8-4a50-a757-9de3f9c4b1e9",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796009962024
       }
     ]
   }

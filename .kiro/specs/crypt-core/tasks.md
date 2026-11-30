@@ -33,34 +33,34 @@ crypt-core is the shared TypeScript package at `skeleton/packages/crypt-core` th
     - `decryptRecord(key, sealed)` — throws `VaultLockedError` on any failure, never returns partial plaintext
     - _Requirements: 2.1, 2.3, 3.1_
 
-- [ ] 4. Crypto layer property tests
-  - [ ] 4.1 Write `tests/properties/keys.test.ts`
+- [x] 4. Crypto layer property tests
+  - [x] 4.1 Write `tests/properties/keys.test.ts`
     - **Property 1: Key derivation decrypt-equivalence** (Validates: Requirements 1.1, 1.3)
     - **Property 2: Key separation** (Validates: Requirements 1.2)
     - **Property 3: Salt generation** (Validates: Requirements 1.2)
     - 100+ fast-check iterations; arbitrary passphrases, fixed and generated salts
-  - [ ] 4.2 Write `tests/properties/crypto.test.ts`
+  - [x] 4.2 Write `tests/properties/crypto.test.ts`
     - **Property 4: Record encrypt/decrypt round-trip** (Validates: Requirements 2.1, 2.3)
     - **Property 6: IV and ciphertext uniqueness** (Validates: Requirements 2.1, 2.2)
     - Use `fc.record()` generator: nested JSON, arrays, Unicode, empty strings, large payloads
-  - [ ] 4.3 Write `tests/generators.ts`
+  - [x] 4.3 Write `tests/generators.ts`
     - `fc.record()`, `fc.passphrase()` (with near-miss transforms: case flip, whitespace pad, single edit), `fc.vault()` (0–50 records), `fc.corruption()` (truncate, bit-flip, append), `fc.actionSeq()` over `{unlock, get, put, quickExit, exorcise}`
     - Consumed by tasks 4.1, 4.2 and all later property tests
     - _Requirements: cross-cutting constraint 3_
 
-- [ ] 5. Implement the storage layer
-  - [ ] 5.1 Write `src/storage.ts`
+- [x] 5. Implement the storage layer
+  - [x] 5.1 Write `src/storage.ts`
     - `idb` wrapper opening the vault database with `meta` (keyPath `key`) and `records` (keyPath `id`) stores, schema version
     - Salt read/write, verifier read/write on the `meta` store
     - `put/get/list/delete` of `StoredRecord { id, iv, ciphertext }` — never touches plaintext
     - `dumpDatabase(dbName)` helper that serializes every store for test inspection (P5, P8, P9 substrate); patched `indexedDB.databases()` where the fake lacks it
     - _Requirements: 1.2, 2.1, 2.2, 2.4_
-  - [ ] 5.2 Write `tests/fixtures/fakeIdb.ts`
+  - [x] 5.2 Write `tests/fixtures/fakeIdb.ts`
     - Fresh fake-indexeddb database per run, `dumpDatabase` wiring, `indexedDB.databases()` polyfill
     - _Requirements: 2.4_
 
-- [ ] 6. Storage layer property tests
-  - [ ] 6.1 Write `tests/properties/storage.test.ts`
+- [x] 6. Storage layer property tests
+  - [x] 6.1 Write `tests/properties/storage.test.ts`
     - **Property 5: Nothing in IndexedDB is plaintext** (Validates: Requirements 2.2, 2.4) — random 24-character alphanumeric marker per record, absent from raw store dump
     - **Property 8: Failed unlock is non-destructive** (Validates: Requirements 3.4) — byte-identical dump before/after failed unlock
     - Run against fake-indexeddb

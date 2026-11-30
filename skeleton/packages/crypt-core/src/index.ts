@@ -18,3 +18,16 @@ export { VaultLockedError, VaultExorcisedError, ImportConflictError } from './er
 export { generateSalt, deriveKey } from './keys.js';
 export { encryptRecord, decryptRecord } from './crypto.js';
 export type { SealedRecord } from './crypto.js';
+export {
+  openDb,
+  readSalt,
+  writeSalt,
+  readVerifier,
+  writeVerifier,
+  putRecord,
+  getRecord,
+  listRecords,
+  deleteRecord,
+  deleteDatabase,
+} from './storage.js';
+export type { StoredRecord } from './storage.js';
