@@ -65,21 +65,21 @@ crypt-core is the shared TypeScript package at `skeleton/packages/crypt-core` th
     - **Property 8: Failed unlock is non-destructive** (Validates: Requirements 3.4) — byte-identical dump before/after failed unlock
     - Run against fake-indexeddb
 
-- [ ] 7. Implement the vault facade and session state machine
-  - [ ] 7.1 Write `src/state/machine.ts`
+- [x] 7. Implement the vault facade and session state machine
+  - [x] 7.1 Write `src/state/machine.ts`
     - Transition table: `empty/locked/unlocked/exorcised`; `unlock`, `lock`, `exorcise` transitions per the design state diagram
     - `AbortController` per in-flight export/import; exorcise aborts it first
-  - [ ] 7.2 Write `src/vault.ts`
+  - [x] 7.2 Write `src/vault.ts`
     - `openVault(dbName): VaultHandle` with `state`, `unlock`, `put` (assigns `crypto.randomUUID()` id), `get`, `list` (stable sort by id), `delete`, `lock()` (synchronous, drops key refs, keeps vault), `exorcise()` (abort → delete DB → delete salt → release refs → state `exorcised`)
     - Unlock verifies via the stored verifier; wrong passphrase or first-record failure → `VaultLockedError` only; vault on disk untouched
     - Post-exorcise every method throws `VaultExorcisedError`
     - Lock and exorcise call `release` on the reference tracker for every registered key and plaintext record reference
     - _Requirements: 3.1–3.4, 4.1–4.4, 6.6_
-  - [ ] 7.3 Write `src/testing/referenceTracker.ts`
+  - [x] 7.3 Write `src/testing/referenceTracker.ts`
     - Register/release call-counting fixture; `tracker.liveCount()` must be 0 after `lock()` and `exorcise()`
     - Session code calls `register` for every key and plaintext record reference it holds; exported via the `./testing` subpath
     - _Requirements: 4.2, 6.4_
-  - [ ] 7.4 Write `src/exorcise.ts`
+  - [x] 7.4 Write `src/exorcise.ts`
     - Wipe sequencing: abort in-flight operation, delete database, delete salt, release/null every registered reference, set state `exorcised`; idempotent re-invocation
     - _Requirements: 4.1, 4.2, 4.4_
 

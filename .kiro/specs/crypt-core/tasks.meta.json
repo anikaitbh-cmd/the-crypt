@@ -160,6 +160,68 @@
         "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
         "timestamp": 1796009962024
       }
+    ],
+    "7.1 Write `src/state/machine.ts`": [
+      {
+        "executionId": "19757f12-f8e5-4ebd-88f9-8ab28b2a18c0",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796010569464
+      },
+      {
+        "executionId": "19757f12-f8e5-4ebd-88f9-8ab28b2a18c0",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796011558339
+      }
+    ],
+    "7.3 Write `src/testing/referenceTracker.ts`": [
+      {
+        "executionId": "19757f12-f8e5-4ebd-88f9-8ab28b2a18c0",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796010571011
+      },
+      {
+        "executionId": "19757f12-f8e5-4ebd-88f9-8ab28b2a18c0",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796011559870
+      }
+    ],
+    "7.2 Write `src/vault.ts`": [
+      {
+        "executionId": "19757f12-f8e5-4ebd-88f9-8ab28b2a18c0",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796011561419
+      },
+      {
+        "executionId": "19757f12-f8e5-4ebd-88f9-8ab28b2a18c0",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796014195000
+      }
+    ],
+    "7.4 Write `src/exorcise.ts`": [
+      {
+        "executionId": "19757f12-f8e5-4ebd-88f9-8ab28b2a18c0",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796011562768
+      },
+      {
+        "executionId": "19757f12-f8e5-4ebd-88f9-8ab28b2a18c0",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796014196911
+      }
+    ],
+    "7. Implement the vault facade and session state machine": [
+      {
+        "executionId": "19757f12-f8e5-4ebd-88f9-8ab28b2a18c0",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796014196931
+      }
+    ],
+    "8.1 Write `tests/properties/vaultSession.test.ts`": [
+      {
+        "executionId": "19757f12-f8e5-4ebd-88f9-8ab28b2a18c0",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796014198675
+      }
     ]
   }
 }

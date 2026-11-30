@@ -31,3 +31,5 @@ export {
   deleteDatabase,
 } from './storage.js';
 export type { StoredRecord } from './storage.js';
+export { openVault } from './vault.js';
+export type { VaultHandle, RecordId, VaultState, OpenVaultOptions } from './vault.js';
