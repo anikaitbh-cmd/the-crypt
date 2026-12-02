@@ -18,6 +18,7 @@ import { beginOperation } from './operations.js';
 import { openVault, VERIFIER_ID, VERIFIER_PLAINTEXT } from './vault.js';
 import type { VaultHandle } from './vault.js';
 import type { StoredRecord } from './storage.js';
+import type { ExportStage, InternalExportOptions } from './exportInternals.js';
 
 const APP_NAME = 'crypt-core';
 const SALT_LENGTH = 16;
@@ -25,22 +26,9 @@ const IV_LENGTH = 12;
 const TAG_LENGTH = 16;
 const DEFAULT_ITERATIONS = 600_000;
 
-/** Points in `exportVault` at which a test seam may pause. */
-export type ExportStage = 'start' | 'listed' | 'derived' | 'encrypted';
-
 export interface ExportOptions {
   /** PBKDF2 iteration count. Defaults to 600,000. Exposed for tests. */
   iterations?: number;
-  /**
-   * @internal Test seam: awaited at each stage so tests can interleave an
-   * exorcise deterministically. Never set by apps.
-   */
-  onStage?: (stage: ExportStage) => Promise<void>;
-  /**
-   * @internal Test seam: replaces key derivation so a test can hold it
-   * pending. Defaults to the real `deriveKey`. Never set by apps.
-   */
-  deriveKey?: (passphrase: string, salt: Uint8Array, iterations: number) => Promise<CryptoKey>;
 }
 
 export interface ImportOptions {
@@ -72,6 +60,20 @@ export async function exportVault(
   handle: VaultHandle,
   passphrase: string,
   options: ExportOptions = {},
+): Promise<Uint8Array> {
+  // Pick public fields only (no spread) so extra runtime fields cannot reach the seams.
+  return exportVaultInternal(handle, passphrase, options.iterations === undefined ? {} : { iterations: options.iterations });
+}
+
+/**
+ * Real export implementation, including test seams. Not exported from the
+ * barrel; tests import it from this module.
+ * @internal
+ */
+export async function exportVaultInternal(
+  handle: VaultHandle,
+  passphrase: string,
+  options: InternalExportOptions = {},
 ): Promise<Uint8Array> {
   const iterations = options.iterations ?? DEFAULT_ITERATIONS;
   const op = beginOperation(handle);

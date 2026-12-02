@@ -1,6 +1,6 @@
 /**
  * Exorcise while an export is in flight (Requirement 4.4), and import abort
- * signal behaviour. Deterministic: `ExportOptions.onStage` gates and an injected,
+ * signal behaviour. Deterministic: `InternalExportOptions.onStage` gates and an injected,
  * manually settled key derivation interleave the exorcise. PBKDF2 <= 1,000.
  *
  * **Validates: Requirements 4.4, 4.1, 4.2, 4.3**
@@ -9,8 +9,8 @@ import { describe, it, expect, beforeEach, beforeAll } from 'vitest';
 import * as fc from 'fast-check';
 import { openVault } from '../src/vault.js';
 import type { VaultHandle } from '../src/vault.js';
-import { exportVault, importVault } from '../src/exportImport.js';
-import type { ExportStage } from '../src/exportImport.js';
+import { exportVault, exportVaultInternal, importVault } from '../src/exportImport.js';
+import type { ExportStage } from '../src/exportInternals.js';
 import { VaultLockedError, VaultExorcisedError } from '../src/errors.js';
 import { deriveKey, generateSalt } from '../src/keys.js';
 import { deferred } from './fixtures/deferred.js';
@@ -76,7 +76,7 @@ async function exorciseAt(
   const gate = deferred();
   const derivation = deferred<CryptoKey>();
 
-  const result = exportVault(vault, PASS, {
+  const result = exportVaultInternal(vault, PASS, {
     iterations: FAST.iterations,
     deriveKey: () => {
       if (point === 'derivePending') {
