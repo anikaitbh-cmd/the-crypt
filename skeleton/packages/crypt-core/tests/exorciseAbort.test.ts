@@ -1,17 +1,19 @@
 /**
  * Exorcise while an export is in flight (Requirement 4.4), and import abort
- * signal behaviour. Low PBKDF2 iterations for the vault; deterministic gates
- * (`ExportOptions.onStage`) interleave the exorcise.
+ * signal behaviour. Deterministic: `ExportOptions.onStage` gates and an injected,
+ * manually settled key derivation interleave the exorcise. PBKDF2 <= 1,000.
  *
  * **Validates: Requirements 4.4, 4.1, 4.2, 4.3**
  */
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, beforeAll } from 'vitest';
 import * as fc from 'fast-check';
 import { openVault } from '../src/vault.js';
 import type { VaultHandle } from '../src/vault.js';
 import { exportVault, importVault } from '../src/exportImport.js';
 import type { ExportStage } from '../src/exportImport.js';
 import { VaultLockedError, VaultExorcisedError } from '../src/errors.js';
+import { deriveKey, generateSalt } from '../src/keys.js';
+import { deferred } from './fixtures/deferred.js';
 import { defaultTracker } from '../src/testing/referenceTracker.js';
 import { dumpRaw } from './fixtures/fakeIdb.js';
 
@@ -43,21 +45,50 @@ async function expectFullyExorcised(vault: VaultHandle, name: string): Promise<v
   expect(defaultTracker.liveCount()).toBe(0);
 }
 
-/** Run an export that pauses at `stage`, exorcise there, then resume. */
-async function exorciseAtStage(stage: ExportStage): Promise<void> {
+type InterruptPoint = ExportStage | 'derivePending';
+const INTERRUPT_POINTS: readonly InterruptPoint[] = [
+  'start',
+  'listed',
+  'derived',
+  'encrypted',
+  'derivePending',
+];
+
+let sharedKey: CryptoKey;
+
+beforeAll(async () => {
+  sharedKey = await deriveKey(PASS, generateSalt(), FAST.iterations);
+});
+
+/**
+ * Run an export held at `point`, exorcise there, then release it.
+ * `derivePending` holds the injected key derivation open; the other points
+ * hold the export at the matching `onStage` gate. `finish` decides how a
+ * pending derivation settles after the exorcise.
+ */
+async function exorciseAt(
+  point: InterruptPoint,
+  finish: 'resolve' | 'reject' = 'resolve',
+): Promise<void> {
   const name = freshName();
   const vault = await unlockedVault(name);
-  let reached!: () => void;
-  const reachedPromise = new Promise<void>((r) => (reached = r));
-  let resume!: () => void;
-  const gate = new Promise<void>((r) => (resume = r));
+  const reached = deferred();
+  const gate = deferred();
+  const derivation = deferred<CryptoKey>();
 
   const result = exportVault(vault, PASS, {
-    iterations: 1_000,
+    iterations: FAST.iterations,
+    deriveKey: () => {
+      if (point === 'derivePending') {
+        reached.resolve();
+        return derivation.promise;
+      }
+      return Promise.resolve(sharedKey);
+    },
     onStage: async (s) => {
-      if (s === stage) {
-        reached();
-        await gate;
+      if (s === point) {
+        reached.resolve();
+        await gate.promise;
       }
     },
   }).then(
@@ -65,9 +96,11 @@ async function exorciseAtStage(stage: ExportStage): Promise<void> {
     (error: unknown) => ({ error }),
   );
 
-  await reachedPromise;
+  await reached.promise;
   await vault.exorcise();
-  resume();
+  gate.resolve();
+  if (finish === 'resolve') derivation.resolve(sharedKey);
+  else derivation.reject(new Error('derivation failed'));
 
   const outcome = await result;
   expect('bytes' in outcome).toBe(false);
@@ -75,6 +108,7 @@ async function exorciseAtStage(stage: ExportStage): Promise<void> {
   expect(error).toBeInstanceOf(VaultLockedError);
   expect((error as Error).message).toBe('vault locked');
   await expectFullyExorcised(vault, name);
+  await expect(vault.put({ id: 'later' })).rejects.toBeInstanceOf(VaultExorcisedError);
 }
 
 describe('exorcise during export (R4.4)', () => {
@@ -82,45 +116,26 @@ describe('exorcise during export (R4.4)', () => {
     defaultTracker.reset();
   });
 
-  it.each(['start', 'listed', 'derived', 'encrypted'] as const)(
-    'aborts an export paused at stage %s',
-    async (stage) => {
-      await exorciseAtStage(stage);
-    },
-  );
+  it.each(INTERRUPT_POINTS)('aborts an export held at %s', async (point) => {
+    await exorciseAt(point);
+  });
 
-  it('aborts an export that is still deriving its key', async () => {
-    const name = freshName();
-    const vault = await unlockedVault(name);
-    let reached!: () => void;
-    const reachedPromise = new Promise<void>((r) => (reached = r));
-    const result = exportVault(vault, PASS, {
-      iterations: 200_000,
-      onStage: async (s) => {
-        if (s === 'listed') reached();
-      },
-    }).then(
-      (bytes) => ({ bytes }),
-      (error: unknown) => ({ error }),
-    );
-    await reachedPromise;
-    await vault.exorcise();
-    const outcome = await result;
-    expect('bytes' in outcome).toBe(false);
-    expect((outcome as { error: unknown }).error).toBeInstanceOf(VaultLockedError);
-    await expectFullyExorcised(vault, name);
+  it('aborts with the generic error when the pending derivation fails', async () => {
+    await exorciseAt('derivePending', 'reject');
   });
 
   it('aborts two concurrent exports on one handle', async () => {
     const name = freshName();
     const vault = await unlockedVault(name);
+    // Both exports register on the shared controller synchronously, so the
+    // exorcise below always runs while they are in flight.
     const settle = (p: Promise<Uint8Array>) =>
       p.then(
         () => 'bytes' as const,
         (e: unknown) => e,
       );
-    const a = settle(exportVault(vault, PASS, { iterations: 100_000 }));
-    const b = settle(exportVault(vault, PASS, { iterations: 100_000 }));
+    const a = settle(exportVault(vault, PASS, FAST));
+    const b = settle(exportVault(vault, PASS, FAST));
     await vault.exorcise();
     const [ra, rb] = await Promise.all([a, b]);
     expect(ra).toBeInstanceOf(VaultLockedError);
@@ -128,25 +143,13 @@ describe('exorcise during export (R4.4)', () => {
     await expectFullyExorcised(vault, name);
   });
 
-  it('aborts cleanly at random timings, leaking no references', async () => {
+  it('aborts at any interruption point, leaking no references', async () => {
     await fc.assert(
-      fc.asyncProperty(fc.integer({ min: 0, max: 5 }), async (ticks) => {
+      fc.asyncProperty(fc.constantFrom(...INTERRUPT_POINTS), async (point) => {
         defaultTracker.reset();
-        const name = freshName();
-        const vault = await unlockedVault(name);
-        const result = exportVault(vault, PASS, { iterations: 150_000 }).then(
-          () => 'bytes' as const,
-          (e: unknown) => e,
-        );
-        for (let i = 0; i < ticks; i++) {
-          await new Promise<void>((r) => setTimeout(r, 0));
-        }
-        await vault.exorcise();
-        const outcome = await result;
-        expect(outcome).toBeInstanceOf(VaultLockedError);
-        await expectFullyExorcised(vault, name);
+        await exorciseAt(point);
       }),
-      { numRuns: 20 },
+      { numRuns: 100 },
     );
   }, 60_000);
 
@@ -161,7 +164,7 @@ describe('exorcise during export (R4.4)', () => {
   it('a completed export leaves the vault usable and the controller cleared', async () => {
     const name = freshName();
     const vault = await unlockedVault(name);
-    const bytes = await exportVault(vault, PASS, { iterations: 1_000 });
+    const bytes = await exportVault(vault, PASS, FAST);
     expect(bytes.length).toBeGreaterThan(0);
     await vault.exorcise();
     await expectFullyExorcised(vault, name);

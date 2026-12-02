@@ -25,6 +25,7 @@ import {
   getRecord,
   listRecords,
   deleteRecord,
+  deleteDatabase,
 } from './storage.js';
 import { defaultTracker } from './testing/referenceTracker.js';
 import {
@@ -34,7 +35,7 @@ import {
 } from './state/machine.js';
 import type { SessionContext, VaultState } from './state/machine.js';
 import { exorciseVault } from './exorcise.js';
-import { registerOperationSlot } from './operations.js';
+import { registerOperationSlot, beginOperation, atPutStage } from './operations.js';
 import type { ExorciseContext } from './exorcise.js';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -154,17 +155,27 @@ interface VaultBox {
  * Open the database lazily, caching the handle on the box.
  * Returns the existing handle if already open.
  */
-async function ensureDb(box: VaultBox): Promise<IDBPDatabase> {
-  if (box.db === null) {
+async function ensureDb(
+  box: VaultBox,
+  afterOpen?: () => Promise<void>,
+): Promise<IDBPDatabase> {
+  let db = box.db;
+  if (db === null) {
     const opened = await openDb(box.session.dbName);
-    // Exorcised while opening: do not resurrect the deleted database.
+    // Exorcised while opening: opening recreated the deleted database, so
+    // close and delete it again rather than leave it behind.
     if (isExorcised(box.session)) {
       opened.close();
+      await deleteDatabase(box.session.dbName);
       throw new VaultExorcisedError();
     }
     box.db = opened;
+    db = opened;
   }
-  return box.db;
+  if (afterOpen !== undefined) {
+    await afterOpen();
+  }
+  return db;
 }
 
 /**
@@ -345,17 +356,62 @@ export function openVault(dbName: string, options: OpenVaultOptions = {}): Vault
 
       const recordWithId: Record<string, unknown> = { ...record, id };
 
-      // Encrypt the record. The plaintext only exists transiently here; we
-      // register and immediately release it so the tracker stays accurate.
+      // Join the shared abort controller so exorcise cancels this put even
+      // before the session state flips to `exorcised`.
+      const op = beginOperation(handle);
+      const assertLive = (): void => {
+        if (op.signal.aborted) throw new VaultExorcisedError();
+        requireUnlocked(box);
+        // A lock followed by a fresh unlock swaps the key: still interrupted.
+        if (box.session.key !== key) throw new VaultLockedError();
+      };
+
       registerPlaintext(box, recordWithId);
-      const sealed = await encryptRecord(key, id, recordWithId);
-      // Encryption is complete — the plaintext is no longer needed in memory.
-      releasePlaintext(box, recordWithId);
+      try {
+        await atPutStage('start');
+        assertLive();
+        const sealed = await encryptRecord(key, id, recordWithId);
+        await atPutStage('encrypted');
+        assertLive();
+        // Encryption is complete: the plaintext is no longer needed in memory.
+        releasePlaintext(box, recordWithId);
 
-      const db = await ensureDb(box);
-      await putRecord(db, { id, iv: sealed.iv, ciphertext: sealed.ciphertext });
-
-      return id;
+        await atPutStage('opening');
+        assertLive();
+        const db = await ensureDb(box, () => atPutStage('opened'));
+        assertLive();
+        await atPutStage('beforeWrite');
+        assertLive();
+        await putRecord(db, { id, iv: sealed.iv, ciphertext: sealed.ciphertext });
+        return id;
+      } catch (error) {
+        if (op.signal.aborted || isExorcised(box.session)) {
+          // Release our connection so exorcise's delete is not blocked, and
+          // remove any database our open recreated after the delete.
+          if (box.db !== null) {
+            box.db.close();
+            box.db = null;
+          }
+          try {
+            await deleteDatabase(box.session.dbName);
+          } catch {
+            // exorcise performs the authoritative delete
+          }
+          throw new VaultExorcisedError();
+        }
+        if (!isUnlocked(box.session) || box.session.key !== key) {
+          // Locked meanwhile: do not keep a connection opened after lock().
+          if (!isUnlocked(box.session) && box.db !== null) {
+            box.db.close();
+            box.db = null;
+          }
+          throw new VaultLockedError();
+        }
+        throw error;
+      } finally {
+        releasePlaintext(box, recordWithId);
+        op.end();
+      }
     },
 
     // ── get ──────────────────────────────────────────────────────────────────

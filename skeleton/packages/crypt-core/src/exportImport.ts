@@ -36,6 +36,11 @@ export interface ExportOptions {
    * exorcise deterministically. Never set by apps.
    */
   onStage?: (stage: ExportStage) => Promise<void>;
+  /**
+   * @internal Test seam: replaces key derivation so a test can hold it
+   * pending. Defaults to the real `deriveKey`. Never set by apps.
+   */
+  deriveKey?: (passphrase: string, salt: Uint8Array, iterations: number) => Promise<CryptoKey>;
 }
 
 export interface ImportOptions {
@@ -96,7 +101,7 @@ export async function exportVault(
     const salt = generateSalt();
     const iv = new Uint8Array(IV_LENGTH);
     crypto.getRandomValues(iv);
-    const key = await deriveKey(passphrase, salt, iterations);
+    const key = await (options.deriveKey ?? deriveKey)(passphrase, salt, iterations);
     op.check();
     await stage('derived');
 

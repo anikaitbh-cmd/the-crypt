@@ -81,3 +81,36 @@ export function beginOperation(handle: VaultHandle): Operation {
     },
   };
 }
+
+// ─── Internal test seam for put() ─────────────────────────────────────────────
+
+/** Await points inside `VaultHandle.put` at which a test may pause. */
+export type PutStage = 'start' | 'encrypted' | 'opening' | 'opened' | 'beforeWrite';
+
+/** Every put stage, in the order `put` reaches them. */
+export const PUT_STAGES: readonly PutStage[] = [
+  'start',
+  'encrypted',
+  'opening',
+  'opened',
+  'beforeWrite',
+];
+
+type PutStageHook = (stage: PutStage) => Promise<void>;
+
+let putStageHook: PutStageHook | null = null;
+
+/**
+ * @internal Test seam. Install a hook that `put` awaits at each stage, or
+ * pass null to remove it. A no-op by default; never exported from the barrel.
+ */
+export function setPutStageHook(hook: PutStageHook | null): void {
+  putStageHook = hook;
+}
+
+/** Called by `put` at each stage. Does nothing unless a hook is installed. */
+export async function atPutStage(stage: PutStage): Promise<void> {
+  if (putStageHook !== null) {
+    await putStageHook(stage);
+  }
+}
