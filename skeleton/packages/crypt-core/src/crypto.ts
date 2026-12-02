@@ -110,3 +110,40 @@ export async function decryptRecord(
     throw new VaultLockedError();
   }
 }
+
+/**
+ * Encrypt raw bytes with a caller-supplied IV and additional data (used by
+ * the export container, where the header bytes are the AAD).
+ */
+export async function encryptPayload(
+  key: CryptoKey,
+  iv: Uint8Array,
+  additionalData: Uint8Array,
+  plaintext: Uint8Array,
+): Promise<Uint8Array> {
+  const out = await crypto.subtle.encrypt(
+    { name: 'AES-GCM', iv: new Uint8Array(iv), additionalData: new Uint8Array(additionalData) },
+    key,
+    new Uint8Array(plaintext),
+  );
+  return new Uint8Array(out);
+}
+
+/** Inverse of `encryptPayload`. Any failure throws `VaultLockedError`. */
+export async function decryptPayload(
+  key: CryptoKey,
+  iv: Uint8Array,
+  additionalData: Uint8Array,
+  ciphertext: Uint8Array,
+): Promise<Uint8Array> {
+  try {
+    const out = await crypto.subtle.decrypt(
+      { name: 'AES-GCM', iv: new Uint8Array(iv), additionalData: new Uint8Array(additionalData) },
+      key,
+      new Uint8Array(ciphertext),
+    );
+    return new Uint8Array(out);
+  } catch {
+    throw new VaultLockedError();
+  }
+}

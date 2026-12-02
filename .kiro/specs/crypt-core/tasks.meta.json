@@ -3,6 +3,18 @@
     "4.1 Write `tests/properties/keys.test.ts`": {
       "status": "passed",
       "lastRunTimestamp": 1796007608367
+    },
+    "9.3 Write `tests/properties/exportFormat.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796181715872
+    },
+    "11.1 Write `tests/properties/sessionModel.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796182066053
+    },
+    "11.2 Write `tests/properties/noNetworkRuntime.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796182137728
     }
   },
   "executionHistory": {
@@ -221,6 +233,207 @@
         "executionId": "19757f12-f8e5-4ebd-88f9-8ab28b2a18c0",
         "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
         "timestamp": 1796014198675
+      },
+      {
+        "executionId": "e8c94e97-8365-4da7-ba9c-c84a70a040ee",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796181400446
+      },
+      {
+        "executionId": "e8c94e97-8365-4da7-ba9c-c84a70a040ee",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796181402744
+      }
+    ],
+    "8. Vault/session property tests": [
+      {
+        "executionId": "e8c94e97-8365-4da7-ba9c-c84a70a040ee",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796181402783
+      }
+    ],
+    "9.1 Write `src/exportFormat.ts` (pure header functions)": [
+      {
+        "executionId": "e8c94e97-8365-4da7-ba9c-c84a70a040ee",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796181405590
+      },
+      {
+        "executionId": "e8c94e97-8365-4da7-ba9c-c84a70a040ee",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796181483553
+      }
+    ],
+    "9.2 Implement `exportVault` / `importVault`": [
+      {
+        "executionId": "e8c94e97-8365-4da7-ba9c-c84a70a040ee",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796181485912
+      },
+      {
+        "executionId": "e8c94e97-8365-4da7-ba9c-c84a70a040ee",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796181653549
+      }
+    ],
+    "9.3 Write `tests/properties/exportFormat.test.ts`": [
+      {
+        "executionId": "e8c94e97-8365-4da7-ba9c-c84a70a040ee",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796181655800
+      },
+      {
+        "executionId": "e8c94e97-8365-4da7-ba9c-c84a70a040ee",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796181724152
+      }
+    ],
+    "9. Implement export/import container format": [
+      {
+        "executionId": "e8c94e97-8365-4da7-ba9c-c84a70a040ee",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796181724191
+      }
+    ],
+    "10.1 Write `src/components/SessionProvider.tsx`": [
+      {
+        "executionId": "e8c94e97-8365-4da7-ba9c-c84a70a040ee",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796181728573
+      },
+      {
+        "executionId": "e8c94e97-8365-4da7-ba9c-c84a70a040ee",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796181799662
+      }
+    ],
+    "10.2 Write `src/components/Disguise.tsx`": [
+      {
+        "executionId": "e8c94e97-8365-4da7-ba9c-c84a70a040ee",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796181728953
+      },
+      {
+        "executionId": "e8c94e97-8365-4da7-ba9c-c84a70a040ee",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796181800168
+      }
+    ],
+    "10.3 Write `src/components/QuickExit.tsx`": [
+      {
+        "executionId": "e8c94e97-8365-4da7-ba9c-c84a70a040ee",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796181729742
+      },
+      {
+        "executionId": "e8c94e97-8365-4da7-ba9c-c84a70a040ee",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796181801075
+      }
+    ],
+    "10.4 Fill `src/index.ts` barrel": [
+      {
+        "executionId": "e8c94e97-8365-4da7-ba9c-c84a70a040ee",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796181803344
+      },
+      {
+        "executionId": "e8c94e97-8365-4da7-ba9c-c84a70a040ee",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796181965672
+      }
+    ],
+    "10. Implement the React layer": [
+      {
+        "executionId": "e8c94e97-8365-4da7-ba9c-c84a70a040ee",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796181965712
+      }
+    ],
+    "11.3 Write `tests/fixtures/jsdomNetwork.ts`": [
+      {
+        "executionId": "e8c94e97-8365-4da7-ba9c-c84a70a040ee",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796181970278
+      },
+      {
+        "executionId": "e8c94e97-8365-4da7-ba9c-c84a70a040ee",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796182077348
+      }
+    ],
+    "11.1 Write `tests/properties/sessionModel.test.ts`": [
+      {
+        "executionId": "e8c94e97-8365-4da7-ba9c-c84a70a040ee",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796181970498
+      },
+      {
+        "executionId": "e8c94e97-8365-4da7-ba9c-c84a70a040ee",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796182078066
+      }
+    ],
+    "11.4 Write unit/example tests for the React layer": [
+      {
+        "executionId": "e8c94e97-8365-4da7-ba9c-c84a70a040ee",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796181971368
+      },
+      {
+        "executionId": "e8c94e97-8365-4da7-ba9c-c84a70a040ee",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796182078697
+      }
+    ],
+    "11.2 Write `tests/properties/noNetworkRuntime.test.ts`": [
+      {
+        "executionId": "e8c94e97-8365-4da7-ba9c-c84a70a040ee",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796182081034
+      },
+      {
+        "executionId": "e8c94e97-8365-4da7-ba9c-c84a70a040ee",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796182146857
+      }
+    ],
+    "11. Component property tests and unit tests": [
+      {
+        "executionId": "e8c94e97-8365-4da7-ba9c-c84a70a040ee",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796182146950
+      }
+    ],
+    "12.1 Write `tests/static/noNetwork.test.ts`": [
+      {
+        "executionId": "e8c94e97-8365-4da7-ba9c-c84a70a040ee",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796182149448
+      },
+      {
+        "executionId": "e8c94e97-8365-4da7-ba9c-c84a70a040ee",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796182251919
+      }
+    ],
+    "12. Static no-network checks": [
+      {
+        "executionId": "e8c94e97-8365-4da7-ba9c-c84a70a040ee",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796182251966
+      }
+    ],
+    "13. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "e8c94e97-8365-4da7-ba9c-c84a70a040ee",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796182254142
+      },
+      {
+        "executionId": "e8c94e97-8365-4da7-ba9c-c84a70a040ee",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796182604256
       }
     ]
   }

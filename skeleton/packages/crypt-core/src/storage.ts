@@ -159,6 +159,40 @@ export async function deleteRecord(db: IDBPDatabase, id: string): Promise<void> 
 // ─── Database-level operations ────────────────────────────────────────────────
 
 /**
+ * Replace the whole vault in ONE transaction across `meta` and `records`:
+ * clear old records, write the new salt and verifier, put every new record.
+ * If any step fails the transaction aborts and the old vault is untouched.
+ * Receives only encrypted blobs, never plaintext.
+ */
+export async function replaceVault(
+  db: IDBPDatabase,
+  next: { salt: Uint8Array; verifier: StoredVerifier; records: StoredRecord[] },
+): Promise<void> {
+  const tx = db.transaction(['meta', 'records'], 'readwrite');
+  const meta = tx.objectStore('meta');
+  const records = tx.objectStore('records');
+  const writes: Promise<unknown>[] = [
+    records.clear(),
+    meta.put({ key: 'salt', value: next.salt }),
+    meta.put({ key: 'verifier', value: next.verifier }),
+  ];
+  for (const record of next.records) {
+    writes.push(records.put(record));
+  }
+  try {
+    await Promise.all(writes);
+    await tx.done;
+  } catch (error) {
+    try {
+      tx.abort();
+    } catch {
+      // already finished or aborted
+    }
+    throw error;
+  }
+}
+
+/**
  * Delete the entire vault database (used by the exorcise sequencing).
  *
  * After this call the database no longer exists; a subsequent `openDb` with

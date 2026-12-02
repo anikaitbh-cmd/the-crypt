@@ -31,6 +31,40 @@ export const arbMarker: fc.Arbitrary<string> = fc.stringOf(
 );
 
 // --------------------------------------------------------------------------
+// JSON-faithful values
+// --------------------------------------------------------------------------
+
+/**
+ * Replace every -0 with 0, recursively. JSON.stringify turns -0 into "0", so
+ * a -0 can never survive an encrypt/decrypt round trip and vitest's toEqual
+ * treats -0 and +0 as different. Reproduced: fc.jsonValue() yields -0 about
+ * once per 3000 samples, which made Property 4 fail intermittently.
+ * This only fixes the generator; encryptRecord/decryptRecord are unchanged.
+ */
+export function normalizeNegativeZero(value: unknown): unknown {
+  if (Object.is(value, -0)) return 0;
+  if (Array.isArray(value)) return value.map(normalizeNegativeZero);
+  if (value !== null && typeof value === 'object') {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(value)) {
+      Object.defineProperty(out, k, {
+        value: normalizeNegativeZero(v),
+        enumerable: true,
+        writable: true,
+        configurable: true,
+      });
+    }
+    return out;
+  }
+  return value;
+}
+
+/** fc.jsonValue() restricted to values that JSON.parse(JSON.stringify(v)) returns unchanged. */
+export const arbJsonFaithful: fc.Arbitrary<unknown> = fc
+  .jsonValue({ depthSize: 'medium' })
+  .map(normalizeNegativeZero);
+
+// --------------------------------------------------------------------------
 // arbRecord
 // --------------------------------------------------------------------------
 
@@ -44,7 +78,9 @@ const arbJsonValue: fc.Arbitrary<unknown> = fc.letrec((tie) => ({
     { arbitrary: fc.constant(null), weight: 2 },
     { arbitrary: fc.boolean(), weight: 2 },
     { arbitrary: fc.integer({ min: -Number.MAX_SAFE_INTEGER, max: Number.MAX_SAFE_INTEGER }), weight: 2 },
-    { arbitrary: fc.double({ noDefaultInfinity: false, noNaN: false }), weight: 1 },
+    // Only finite doubles, with -0 mapped to 0: NaN and +-Infinity become null
+    // under JSON, and -0 becomes 0, so none of them survive a round trip.
+    { arbitrary: fc.double({ noDefaultInfinity: true, noNaN: true }).map((d) => (Object.is(d, -0) ? 0 : d)), weight: 1 },
     // strings: printable, grapheme, full Unicode incl. astral-plane, empty, large
     { arbitrary: fc.string({ minLength: 0, maxLength: 200 }), weight: 3 },
     { arbitrary: fc.string({ minLength: 0, maxLength: 500, unit: 'grapheme' }), weight: 2 },

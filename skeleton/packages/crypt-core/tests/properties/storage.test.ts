@@ -117,8 +117,11 @@ describe('Property 8 — Failed unlock is non-destructive', () => {
           fc.array(arbRecord, { minLength: 1, maxLength: 5 }),
           async ([correctPass, wrongPass], records) => {
             const salt = generateSalt();
-            const correctKey = await deriveKey(correctPass, salt);
-            const wrongKey = await deriveKey(wrongPass, salt);
+            // Low iteration count: this property is about non-destructive
+            // failure, not the KDF cost. 200 derivations at 600,000
+            // iterations is what timed out under the parallel suite.
+            const correctKey = await deriveKey(correctPass, salt, 1_000);
+            const wrongKey = await deriveKey(wrongPass, salt, 1_000);
 
             const { dbName, db } = await freshDb();
             try {
@@ -163,5 +166,6 @@ describe('Property 8 — Failed unlock is non-destructive', () => {
         { numRuns: 100 },
       );
     },
+    60_000,
   );
 });

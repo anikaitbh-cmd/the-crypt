@@ -83,65 +83,65 @@ crypt-core is the shared TypeScript package at `skeleton/packages/crypt-core` th
     - Wipe sequencing: abort in-flight operation, delete database, delete salt, release/null every registered reference, set state `exorcised`; idempotent re-invocation
     - _Requirements: 4.1, 4.2, 4.4_
 
-- [ ] 8. Vault/session property tests
-  - [ ] 8.1 Write `tests/properties/vaultSession.test.ts`
+- [x] 8. Vault/session property tests
+  - [x] 8.1 Write `tests/properties/vaultSession.test.ts`
     - **Property 7: Uniform fail-closed surface** (Validates: Requirements 3.1, 3.2, 3.3) — near-miss passphrases × corrupted sealed records, identical error type and message
     - **Property 9: Exorcise leaves nothing recoverable and is idempotent** (Validates: Requirements 4.1, 4.2, 4.3) — `indexedDB.databases()` no longer lists the DB, subsequent calls throw `VaultExorcisedError`
     - **Property 10: Exorcise drops all in-memory references** (Validates: Requirements 4.2) — `tracker.liveCount() === 0` after exorcise
     - Run against fake-indexeddb
 
-- [ ] 9. Implement export/import container format
-  - [ ] 9.1 Write `src/exportFormat.ts` (pure header functions)
+- [x] 9. Implement export/import container format
+  - [x] 9.1 Write `src/exportFormat.ts` (pure header functions)
     - `writeHeader(header): Uint8Array` / `parseHeader(bytes): ExportHeader` — magic `CRYP`, u16 version, u32 big-endian header length, header JSON
     - Malformed bytes, wrong magic, unsupported version → `VaultLockedError`
     - _Requirements: 5.5_
-  - [ ] 9.2 Implement `exportVault` / `importVault`
+  - [x] 9.2 Implement `exportVault` / `importVault`
     - Export: serialize all records, encrypt collection under a key derived from the passphrase, emit container bytes (format tag, KDF params, salt, IV, ciphertext)
     - Import: parse header, verify KDF parameters, derive key, decrypt the whole collection in memory (any failure fails closed, destination untouched), salt-conflict gate requiring `confirmOverwrite: true` else `ImportConflictError`, then a single IndexedDB transaction that clears and rewrites — never both vaults on disk
     - _Requirements: 5.1–5.5_
-  - [ ] 9.3 Write `tests/properties/exportFormat.test.ts`
+  - [x] 9.3 Write `tests/properties/exportFormat.test.ts`
     - **Property 11: Export/import round-trip returns identical records** (Validates: Requirements 5.1, 5.2)
     - **Property 12: Export contains no plaintext** (Validates: Requirements 5.1) — the 24-char marker never appears in Export_File bytes
     - **Property 13: Corrupted export fails closed** (Validates: Requirements 5.3) — single-byte mutations of the ciphertext, destination unchanged
     - **Property 14: Container header round-trip** (Validates: Requirements 5.5) — `parseHeader(writeHeader(x))` deep-equals `x`; malformed inputs throw the generic error
 
-- [ ] 10. Implement the React layer
-  - [ ] 10.1 Write `src/components/SessionProvider.tsx`
+- [x] 10. Implement the React layer
+  - [x] 10.1 Write `src/components/SessionProvider.tsx`
     - React context carrying the `VaultHandle`; exposes session state to children
-  - [ ] 10.2 Write `src/components/Disguise.tsx`
+  - [x] 10.2 Write `src/components/Disguise.tsx`
     - Three render modes: `decoy`, `prompt`, `unlocked`; real-app node never mounted in decoy/prompt modes
     - Pins `document.title = decoyTitle` on mount, every transition, and unmount
     - Gesture detection hook on the decoy container; passphrase prompt calls `vault.unlock()`; failure/cancel returns to decoy with no history entry, no residual DOM, generic failure hint
     - WCAG 2.2 AA: labeled, keyboard-reachable prompt
     - _Requirements: 6.1, 6.2, 6.3, 6.5_
-  - [ ] 10.3 Write `src/components/QuickExit.tsx`
+  - [x] 10.3 Write `src/components/QuickExit.tsx`
     - Capture-phase `keydown` for `Escape` on `window`; triple-tap detector (3 taps within 800 ms); calls `vault.lock()` synchronously then `onExit()`; vault on disk untouched
     - _Requirements: 6.4, 6.6_
-  - [ ] 10.4 Fill `src/index.ts` barrel
+  - [x] 10.4 Fill `src/index.ts` barrel
     - Export the full public API: errors, keys, crypto, `openVault`, export/import functions, `Disguise`, `QuickExit`, `SessionProvider`, shared types
     - _Requirements: cross-cutting constraint 2 (apps import neither IndexedDB nor WebCrypto directly)_
 
-- [ ] 11. Component property tests and unit tests
-  - [ ] 11.1 Write `tests/properties/sessionModel.test.ts`
+- [x] 11. Component property tests and unit tests
+  - [x] 11.1 Write `tests/properties/sessionModel.test.ts`
     - **Property 15: Session state-machine model (QuickExit / disguise)** (Validates: Requirements 6.1, 6.2, 6.4, 6.6) — action sequences checked against the reference model; `tracker.liveCount() === 0` after quickExit; `put; quickExit; unlock` returns the record; first visible frame is the Decoy
     - Run against fake-indexeddb + jsdom + @testing-library/react
-  - [ ] 11.2 Write `tests/properties/noNetworkRuntime.test.ts`
+  - [x] 11.2 Write `tests/properties/noNetworkRuntime.test.ts`
     - **Property 16: Runtime no-network** (Validates: Requirements 7.1, 7.2 runtime aspect) — failing `fetch`/`WebSocket`/`sendBeacon` stubs, randomized action sequences, zero calls
-  - [ ] 11.3 Write `tests/fixtures/jsdomNetwork.ts`
+  - [x] 11.3 Write `tests/fixtures/jsdomNetwork.ts`
     - Stub installation/counting for `fetch`, `WebSocket`, `navigator.sendBeacon`
     - _Requirements: 7.1_
-  - [ ] 11.4 Write unit/example tests for the React layer
+  - [x] 11.4 Write unit/example tests for the React layer
     - Unlock success flow; prompt cancel returns to decoy with no residual DOM (R6.3); tab title pinned in every mode (R6.5); Esc and triple-tap both trigger quickExit; import confirmation gate; empty-vault export; empty-string record fields
     - _Requirements: 6.1–6.6, 5.4_
 
-- [ ] 12. Static no-network checks
-  - [ ] 12.1 Write `tests/static/noNetwork.test.ts`
+- [x] 12. Static no-network checks
+  - [x] 12.1 Write `tests/static/noNetwork.test.ts`
     - **S1** (Validates: Requirements 7.1, 7.3): source grep over all `.ts`/`.tsx` files under the package for `(fetch\(|XMLHttpRequest|WebSocket|EventSource|sendBeacon|@import\s+url|https?://)`, excluding lines containing only an `http://www.w3.org/` namespace URI — zero matches
     - **S2** (Validates: Requirements 7.2): scan the production bundle output for remote resource URLs — zero matches
     - Runs in the normal Vitest pass
     - _Requirements: 7.1, 7.2, 7.3_
 
-- [ ] 13. Checkpoint - Ensure all tests pass
+- [x] 13. Checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 14. Final integration verification

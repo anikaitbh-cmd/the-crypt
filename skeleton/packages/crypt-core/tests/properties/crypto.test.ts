@@ -8,6 +8,7 @@
 import * as fc from 'fast-check';
 import { encryptRecord, decryptRecord } from '../../src/crypto.js';
 import { deriveKey, generateSalt } from '../../src/keys.js';
+import { arbJsonFaithful } from '../generators.js';
 
 // ---------------------------------------------------------------------------
 // Shared key — derived once outside fc.assert to avoid 100 × 600k PBKDF2
@@ -26,11 +27,8 @@ beforeAll(async () => {
 //   nested objects, arrays, Unicode (including astral-plane chars), empty
 //   strings, and large payloads.
 // ---------------------------------------------------------------------------
-const jsonRecord = fc.jsonValue({
-  // Bump depthSize so we reliably produce nested structures.
-  depthSize: 'medium',
-  // includeNaN/includeUndefined are false (default) — JSON doesn't survive them.
-});
+// fc.jsonValue() can emit -0, which JSON turns into 0; arbJsonFaithful removes it.
+const jsonRecord = arbJsonFaithful;
 
 // ---------------------------------------------------------------------------
 // Property 4: Record encrypt/decrypt round-trip

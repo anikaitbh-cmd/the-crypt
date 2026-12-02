@@ -128,8 +128,8 @@ export interface VaultHandle {
  * is written to the meta store. On subsequent unlocks, decrypting this value
  * confirms the passphrase is correct without touching any real user record.
  */
-const VERIFIER_PLAINTEXT = 'vault-verifier';
-const VERIFIER_ID = 'verifier';
+export const VERIFIER_PLAINTEXT = 'vault-verifier';
+export const VERIFIER_ID = 'verifier';
 
 // ─── Internal vault state ─────────────────────────────────────────────────────
 

@@ -15,6 +15,9 @@ import { VaultLockedError } from '../../src/errors.js';
 // Helpers
 // ---------------------------------------------------------------------------
 
+/** Reduced PBKDF2 iteration count for properties that do not test the production default. */
+const TEST_ITERATIONS = 1_000;
+
 /** Encode a Uint8Array to a hex string for unique-set membership checks. */
 function toHex(arr: Uint8Array): string {
   return Array.from(arr)
@@ -54,6 +57,12 @@ const arbRecord = fc.record({
 // derivation MUST decrypt under a second independent deriveKey() derivation.
 // Non-extractable keys make byte equality unobservable; decrypt equivalence is
 // the specified semantics. (Validates: Requirements 1.1, 1.3)
+// Cost note: this property runs at the production 600,000 iterations on purpose
+// (it proves the default parameters work end to end). Each run does two
+// derivations, and each derivation takes roughly 0.1-0.3 s, more when other
+// test files compete for CPU. 100 runs (200 derivations) exceeded the 30 s
+// timeout under the parallel suite, so it runs 25 times (50 derivations, well
+// above the 20-run floor) with an explicit 180 s timeout.
 describe('Property 1: Key derivation decrypt-equivalence', () => {
   it(
     'decrypts under a second independent derivation with the same (passphrase, salt)',
@@ -72,11 +81,10 @@ describe('Property 1: Key derivation decrypt-equivalence', () => {
 
           expect(decrypted).toEqual(record);
         }),
-        { numRuns: 100 },
+        { numRuns: 25 },
       );
     },
-    // Allow generous time — 100 runs × two 600k-iteration PBKDF2 derivations each.
-    // The global testTimeout in vite.config.ts is 30 s; we set no extra limit here.
+    180_000,
   );
 });
 
@@ -103,8 +111,11 @@ describe('Property 2: Key separation', () => {
           async (passphrase, [saltA, saltB], record) => {
             const id = crypto.randomUUID();
 
-            const keyA = await deriveKey(passphrase, saltA);
-            const keyB = await deriveKey(passphrase, saltB);
+            // Low iteration count: salt separation does not depend on the
+            // iteration count (Property 1 covers the 600,000 default), and
+            // 200 derivations at 600k would time out under the parallel suite.
+            const keyA = await deriveKey(passphrase, saltA, TEST_ITERATIONS);
+            const keyB = await deriveKey(passphrase, saltB, TEST_ITERATIONS);
 
             // Encrypt with saltA-derived key.
             const sealed = await encryptRecord(keyA, id, record);
@@ -118,6 +129,7 @@ describe('Property 2: Key separation', () => {
         { numRuns: 100 },
       );
     },
+    60_000,
   );
 });
 
