@@ -218,8 +218,9 @@ function expectInvariants(mode: UiMode): void {
 }
 
 function enterPassphrase(value: string): void {
-  fireEvent.change(screen.getByLabelText('Code'), { target: { value } });
-  fireEvent.submit(screen.getByRole('dialog'));
+  const input = screen.getByLabelText('Code');
+  fireEvent.change(input, { target: { value } });
+  fireEvent.submit(input.closest('form')!);
 }
 
 describe('Property 15 — Disguise render sequences', () => {

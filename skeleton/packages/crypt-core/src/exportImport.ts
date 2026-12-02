@@ -14,6 +14,7 @@ import { deriveKey, generateSalt } from './keys.js';
 import { encryptRecord, encryptPayload, decryptPayload } from './crypto.js';
 import { writeHeader, parseHeader, headerByteLength } from './exportFormat.js';
 import { openDb, readSalt, replaceVault } from './storage.js';
+import { beginOperation } from './operations.js';
 import { openVault, VERIFIER_ID, VERIFIER_PLAINTEXT } from './vault.js';
 import type { VaultHandle } from './vault.js';
 import type { StoredRecord } from './storage.js';
@@ -24,9 +25,17 @@ const IV_LENGTH = 12;
 const TAG_LENGTH = 16;
 const DEFAULT_ITERATIONS = 600_000;
 
+/** Points in `exportVault` at which a test seam may pause. */
+export type ExportStage = 'start' | 'listed' | 'derived' | 'encrypted';
+
 export interface ExportOptions {
   /** PBKDF2 iteration count. Defaults to 600,000. Exposed for tests. */
   iterations?: number;
+  /**
+   * @internal Test seam: awaited at each stage so tests can interleave an
+   * exorcise deterministically. Never set by apps.
+   */
+  onStage?: (stage: ExportStage) => Promise<void>;
 }
 
 export interface ImportOptions {
@@ -34,16 +43,25 @@ export interface ImportOptions {
   confirmOverwrite: boolean;
   /** Iteration count for the returned handle's unlock. Defaults to the file's. */
   iterations?: number;
+  /**
+   * Optional abort signal. Checked before the destination is touched and
+   * before the single replace transaction starts; once that transaction has
+   * started it is never aborted. An aborted import throws VaultLockedError.
+   * Exorcise cannot cancel an import on its own: the destination database is
+   * addressed by name, with no handle to abort, so callers wire this signal.
+   */
+  signal?: AbortSignal;
 }
 
 /**
  * Export every record in an unlocked vault as one encrypted container.
  *
- * Note: VaultHandle exposes no abort hook yet, so an exorcise during export
- * is not actively cancelled here; `handle.list()` fails closed with
- * VaultLockedError/VaultExorcisedError if the vault is gone when it runs.
+ * Cancellable: the export registers on the handle's shared abort controller,
+ * so `handle.exorcise()` aborts it (R4.4). An aborted export throws the
+ * generic VaultLockedError and returns no bytes.
  *
- * @throws {VaultLockedError | VaultExorcisedError} Vault not unlocked.
+ * @throws {VaultLockedError | VaultExorcisedError} Vault not unlocked, or
+ *         the export was aborted by exorcise.
  */
 export async function exportVault(
   handle: VaultHandle,
@@ -51,31 +69,58 @@ export async function exportVault(
   options: ExportOptions = {},
 ): Promise<Uint8Array> {
   const iterations = options.iterations ?? DEFAULT_ITERATIONS;
-  const records = await handle.list();
+  const op = beginOperation(handle);
+  const stage = async (name: ExportStage): Promise<void> => {
+    if (options.onStage !== undefined) await options.onStage(name);
+    op.check();
+  };
+  let records: Array<Record<string, unknown>> = [];
 
-  const headerBytes = writeHeader({
-    version: 1,
-    kdf: 'PBKDF2-SHA256',
-    iterations,
-    cipher: 'AES-GCM-256',
-    app: APP_NAME,
-    recordCount: records.length,
-    createdAt: new Date().toISOString(),
-  });
+  try {
+    op.check();
+    await stage('start');
+    records = await handle.list();
+    op.check();
+    await stage('listed');
 
-  const salt = generateSalt();
-  const iv = new Uint8Array(IV_LENGTH);
-  crypto.getRandomValues(iv);
-  const key = await deriveKey(passphrase, salt, iterations);
-  const plaintext = new TextEncoder().encode(JSON.stringify(records));
-  const ciphertext = await encryptPayload(key, iv, headerBytes, plaintext);
+    const headerBytes = writeHeader({
+      version: 1,
+      kdf: 'PBKDF2-SHA256',
+      iterations,
+      cipher: 'AES-GCM-256',
+      app: APP_NAME,
+      recordCount: records.length,
+      createdAt: new Date().toISOString(),
+    });
 
-  const out = new Uint8Array(headerBytes.length + SALT_LENGTH + IV_LENGTH + ciphertext.length);
-  out.set(headerBytes, 0);
-  out.set(salt, headerBytes.length);
-  out.set(iv, headerBytes.length + SALT_LENGTH);
-  out.set(ciphertext, headerBytes.length + SALT_LENGTH + IV_LENGTH);
-  return out;
+    const salt = generateSalt();
+    const iv = new Uint8Array(IV_LENGTH);
+    crypto.getRandomValues(iv);
+    const key = await deriveKey(passphrase, salt, iterations);
+    op.check();
+    await stage('derived');
+
+    const plaintext = new TextEncoder().encode(JSON.stringify(records));
+    const ciphertext = await encryptPayload(key, iv, headerBytes, plaintext);
+    op.check();
+    await stage('encrypted');
+
+    const out = new Uint8Array(headerBytes.length + SALT_LENGTH + IV_LENGTH + ciphertext.length);
+    out.set(headerBytes, 0);
+    out.set(salt, headerBytes.length);
+    out.set(iv, headerBytes.length + SALT_LENGTH);
+    out.set(ciphertext, headerBytes.length + SALT_LENGTH + IV_LENGTH);
+    op.check();
+    return out;
+  } catch (error) {
+    // Any failure after an abort is reported as the generic error only.
+    if (op.signal.aborted) throw new VaultLockedError();
+    throw error;
+  } finally {
+    op.releasePlaintext(records);
+    records = [];
+    op.end();
+  }
 }
 
 function isRecordArray(value: unknown): value is Array<Record<string, unknown> & { id: string }> {
@@ -140,13 +185,21 @@ export async function importVault(
   passphrase: string,
   opts: ImportOptions,
 ): Promise<VaultHandle> {
+  const checkAbort = (): void => {
+    if (opts.signal?.aborted === true) throw new VaultLockedError();
+  };
+
   // 1. Decrypt everything in memory; destination untouched on failure.
+  checkAbort();
   const { salt, iterations, key, records } = await openContainer(file, passphrase);
+  checkAbort();
 
   // 2–3. Conflict gate, then one-transaction replace.
   const db = await openDb(dbName);
   try {
+    checkAbort();
     const existingSalt = await readSalt(db);
+    checkAbort();
     if (existingSalt !== undefined && !bytesEqual(existingSalt, salt) && opts.confirmOverwrite !== true) {
       throw new ImportConflictError();
     }
@@ -157,6 +210,8 @@ export async function importVault(
       const sealed = await encryptRecord(key, record.id, record);
       stored.push({ id: sealed.id, iv: sealed.iv, ciphertext: sealed.ciphertext });
     }
+    // Last abort point: once replaceVault starts, the commit is never aborted.
+    checkAbort();
     await replaceVault(db, {
       salt,
       verifier: { iv: verifier.iv, ciphertext: verifier.ciphertext },

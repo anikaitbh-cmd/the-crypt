@@ -435,6 +435,18 @@
         "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
         "timestamp": 1796182604256
       }
+    ],
+    "14.1 Verify the package builds and typechecks cleanly": [
+      {
+        "executionId": "a1f0afb4-df51-4bc7-b79b-dc79d7ab05cb",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796185167262
+      },
+      {
+        "executionId": "a1f0afb4-df51-4bc7-b79b-dc79d7ab05cb",
+        "chatSessionId": "sess_21a4f4ef-0ac7-49f2-9c38-4f2113fb7769",
+        "timestamp": 1796186397004
+      }
     ]
   }
 }

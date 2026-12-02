@@ -34,6 +34,7 @@ import {
 } from './state/machine.js';
 import type { SessionContext, VaultState } from './state/machine.js';
 import { exorciseVault } from './exorcise.js';
+import { registerOperationSlot } from './operations.js';
 import type { ExorciseContext } from './exorcise.js';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -155,7 +156,13 @@ interface VaultBox {
  */
 async function ensureDb(box: VaultBox): Promise<IDBPDatabase> {
   if (box.db === null) {
-    box.db = await openDb(box.session.dbName);
+    const opened = await openDb(box.session.dbName);
+    // Exorcised while opening: do not resurrect the deleted database.
+    if (isExorcised(box.session)) {
+      opened.close();
+      throw new VaultExorcisedError();
+    }
+    box.db = opened;
   }
   return box.db;
 }
@@ -367,6 +374,9 @@ export function openVault(dbName: string, options: OpenVaultOptions = {}): Vault
       // decryptRecord throws VaultLockedError on any failure — that's correct.
       const plaintext = await decryptRecord(key, stored);
 
+      // Locked or exorcised while awaiting: do not hand out or register it.
+      requireUnlocked(box);
+
       // Register the returned plaintext reference.
       registerPlaintext(box, plaintext);
 
@@ -378,26 +388,32 @@ export function openVault(dbName: string, options: OpenVaultOptions = {}): Vault
     async list(): Promise<Record<string, unknown>[]> {
       requireUnlocked(box);
 
-      const db = await ensureDb(box);
-      const storedRecords = await listRecords(db);
-
       const key = box.session.key!;
       const decrypted: Record<string, unknown>[] = [];
 
-      // Decrypt each record fail-closed: if any record fails, discard all
-      // partial results and throw VaultLockedError (Requirement 3.2).
+      // Decrypt each record fail-closed: if any record fails, or the vault
+      // is locked/exorcised while we are awaiting, discard all partial
+      // results and throw (Requirements 3.2, 4.2, 4.4).
       try {
+        const db = await ensureDb(box);
+        const storedRecords = await listRecords(db);
         for (const stored of storedRecords) {
           const plaintext = await decryptRecord(key, stored) as Record<string, unknown>;
+          if (!isUnlocked(box.session)) {
+            throw new VaultLockedError();
+          }
           registerPlaintext(box, plaintext);
           decrypted.push(plaintext);
+        }
+        if (!isUnlocked(box.session)) {
+          throw new VaultLockedError();
         }
       } catch {
         // Release any plaintext already registered in this operation.
         for (const pt of decrypted) {
           releasePlaintext(box, pt);
         }
-        throw new VaultLockedError();
+        throw isExorcised(box.session) ? new VaultExorcisedError() : new VaultLockedError();
       }
 
       // Stable sort by id (lexicographic ascending).
@@ -481,6 +497,18 @@ export function openVault(dbName: string, options: OpenVaultOptions = {}): Vault
       await exorciseVault(exorciseCtx);
     },
   };
+
+  registerOperationSlot(handle, {
+    getController: () => box.session.abortController,
+    setController(controller) {
+      box.session.abortController = controller;
+    },
+    releasePlaintext(values) {
+      for (const value of values) {
+        releasePlaintext(box, value);
+      }
+    },
+  });
 
   return handle;
 }

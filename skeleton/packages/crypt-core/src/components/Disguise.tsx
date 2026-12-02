@@ -119,8 +119,8 @@ function DisguiseInner(props: DisguiseProps) {
         </div>
       ) : null}
       {mode === 'prompt' ? (
-        <div className="cc-overlay">
-          <form className="cc-form" role="dialog" aria-modal="true" aria-label="Enter code" onSubmit={submit}>
+        <div className="cc-overlay" role="dialog" aria-modal="true" aria-label="Enter code">
+          <form className="cc-form" onSubmit={submit}>
             <label htmlFor="cc-passphrase">Code</label>
             <input
               id="cc-passphrase"

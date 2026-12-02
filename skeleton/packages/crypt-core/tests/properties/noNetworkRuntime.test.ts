@@ -140,8 +140,9 @@ const TAPS = 3;
 const arbTypedPassphrase = fc.string({ minLength: 1, maxLength: 24 }).filter((s) => s.trim().length > 0 && !/[\r\n]/.test(s));
 
 function enterPassphrase(value: string): void {
-  fireEvent.change(screen.getByLabelText('Code'), { target: { value } });
-  fireEvent.submit(screen.getByRole('dialog'));
+  const input = screen.getByLabelText('Code');
+  fireEvent.change(input, { target: { value } });
+  fireEvent.submit(input.closest('form')!);
 }
 
 describe('Property 16 — Disguise render cycle', () => {

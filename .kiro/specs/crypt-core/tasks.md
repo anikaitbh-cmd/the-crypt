@@ -145,7 +145,7 @@ crypt-core is the shared TypeScript package at `skeleton/packages/crypt-core` th
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 14. Final integration verification
-  - [ ] 14.1 Verify the package builds and typechecks cleanly
+  - [x] 14.1 Verify the package builds and typechecks cleanly
     - Run the TypeScript build and Vitest suite for the whole package; confirm zero network-source matches, all 16 property tests at 100+ iterations, and the `./testing` subpath resolves
     - _Requirements: all_
   - [ ] 14.2 Confirm both ghost apps can import crypt-core

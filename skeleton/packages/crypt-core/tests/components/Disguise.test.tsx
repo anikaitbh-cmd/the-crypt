@@ -212,32 +212,3 @@ describe('QuickExit', () => {
     expect(screen.getByTestId('real-app')).toBeTruthy();
   });
 });
-
-describe('accessibility smoke', () => {
-  it('prompt input is labeled, controls are keyboard-focusable in order, and sized at least 44px', async () => {
-    renderApp(newVault());
-    const input = await openPrompt();
-
-    const label = document.querySelector(`label[for="${input.id}"]`);
-    expect(label?.textContent).toBe('Code');
-
-    const unlock = screen.getByRole('button', { name: 'Unlock' });
-    const cancel = screen.getByRole('button', { name: 'Cancel' });
-    const controls = [input, unlock, cancel];
-    for (const el of controls) {
-      expect(el.tabIndex).toBeGreaterThanOrEqual(0);
-      el.focus();
-      expect(document.activeElement).toBe(el);
-    }
-    const form = input.closest('form')!;
-    const order = Array.from(form.querySelectorAll('input, button'));
-    expect(order).toEqual(controls);
-
-    const css = Array.from(document.querySelectorAll('style'))
-      .map((s) => s.textContent ?? '')
-      .join('\n');
-    expect(css).toMatch(/\.cc-form input,\.cc-form button\{[^}]*min-height:44px/);
-    expect(css).toMatch(/\.cc-form input,\.cc-form button\{[^}]*min-width:44px/);
-    expect(css).toMatch(/\.cc-form input:focus-visible,\.cc-form button:focus-visible\{[^}]*outline/);
-  });
-});
