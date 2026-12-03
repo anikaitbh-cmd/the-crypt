@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "a11y-audit",
+  "description": "On save of a .tsx file under apps/, check it against the a11y steering rule.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["apps/**/*.tsx"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Read .kiro/steering/a11y.md, then audit the file that was just saved against it. Check: (1) every control is keyboard reachable (no click handlers on non-interactive elements without role, tabIndex and key handlers; no positive tabIndex traps) and has a visible focus ring (no outline:none without a replacement); (2) every input has an associated label (label/htmlFor, aria-label or aria-labelledby, not just a placeholder); (3) touch targets are at least 44x44 px; (4) no information is conveyed by color alone; (5) animations and transitions are disabled under prefers-reduced-motion. Report each issue with the file path, the line number, and the rule it breaks. Do not edit any files. If the file has no issues, say nothing at all."
+  }
+}

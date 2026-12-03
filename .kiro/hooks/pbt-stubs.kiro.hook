@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "name": "pbt-stubs",
+  "description": "On save of a spec's requirements.md, add it.todo fast-check stubs for data/logic requirements that no task assigns a property test to.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      ".kiro/specs/**/requirements.md"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A requirements.md under .kiro/specs/ was just saved. Read it and list its top-level requirements (\"Requirement N\"); work per top-level requirement, never per sub-criterion. Step 1, scope: keep only requirements that describe a data or logic property: encryption, storage, hashing, key derivation, wipe, export/import, or parsing. Skip requirements about UI, layout, components, styling or accessibility. Step 2, already assigned: read the spec's tasks.md in the same folder. Skip any requirement that tasks.md already assigns a property test to, meaning it appears in a \"Validates: Requirements ...\" line (for example \"Requirements 2.1, 2.3\" covers Requirement 2) under a property test task. Step 3, find the package (for .kiro/specs/crypt-core use skeleton/packages/crypt-core; otherwise match a package under skeleton/packages/ or apps/) and read its tests/ folder. Skip any requirement that already has a stub file or an existing test referencing it. Step 4, for each remaining requirement, create one file in the package's tests/ folder named requirement-N.property.test.ts (for example requirement-3.property.test.ts). Follow the style of existing tests (Vitest, fast-check). The file imports describe and it from vitest, has one describe block titled with the requirement number and name, and one it.todo naming the property to test (for example it.todo('Requirement 3: <property in one sentence> (fast-check)')). Use it.todo only: no failing assertions, so the suite stays green and the stubs show as pending. Do not import fast-check in a stub. Never overwrite or modify an existing file. Do not add dependencies. Do not use fetch or any network API. Finish with one line per stub created, or say nothing if there is nothing to stub."
+  }
+}

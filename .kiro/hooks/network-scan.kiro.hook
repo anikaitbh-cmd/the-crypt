@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "network-scan",
+  "description": "On save of a .ts/.tsx file under skeleton/ or apps/, check it against the no-network steering rule.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["skeleton/**/*.ts", "skeleton/**/*.tsx", "apps/**/*.ts", "apps/**/*.tsx"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Read .kiro/steering/no-network.md, then check the file that was just saved against it. Flag any use of: fetch, XMLHttpRequest, WebSocket, EventSource, navigator.sendBeacon; a remote URL (http://, https://, or protocol-relative //) in an import, a font (@font-face or link), or an image/script src; or an analytics/telemetry SDK (Mixpanel, Segment, Sentry, Google Analytics, etc.). For each violation, report the file path, the line number, the offending code, and which rule from no-network.md it breaks. Do not edit any files. If the file has no violations, say nothing at all."
+  }
+}
