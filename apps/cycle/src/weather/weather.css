@@ -1,0 +1,66 @@
+.wx-weather {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px 12px;
+  color: #1f2328; /* 15.8:1 on white */
+  background: #ffffff;
+  font-family: system-ui, sans-serif;
+}
+.wx-city {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+  text-align: center;
+}
+.wx-temperature {
+  display: block;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0 auto 16px;
+  padding: 8px 24px;
+  font: inherit;
+  font-size: 3.5rem;
+  color: #1f2328;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+.wx-temperature:focus-visible {
+  outline: 3px solid #0b5cad;
+  outline-offset: 2px;
+}
+.wx-forecast-heading {
+  margin: 16px 0 8px;
+  font-size: 1.1rem;
+}
+.wx-forecast {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wx-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 1px solid #d0d7de;
+}
+.wx-condition {
+  color: #57606a; /* 6.3:1 on white */
+}
+.wx-temps {
+  display: flex;
+  gap: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wx-weather,
+  .wx-weather * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

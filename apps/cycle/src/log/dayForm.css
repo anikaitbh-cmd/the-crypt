@@ -1,0 +1,21 @@
+.day-form-mood-option,
+.day-form-symptom-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.5rem;
+}
+
+.day-form-mood-option input,
+.day-form-symptom-option input {
+  width: 24px;
+  height: 24px;
+}
+
+.day-form-mood-option input:focus-visible,
+.day-form-symptom-option input:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}

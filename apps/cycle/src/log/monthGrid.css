@@ -1,0 +1,106 @@
+.month-grid {
+  color: #1a1a1a;
+  background: #ffffff;
+  max-width: 40rem;
+}
+
+.month-grid-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.month-grid-heading {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.month-grid-nav-button,
+.month-grid-cell {
+  min-width: 44px;
+  min-height: 44px;
+  font: inherit;
+  color: #1a1a1a;
+  background: #f0f0f0;
+  border: 1px solid #595959;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.month-grid-nav-button {
+  padding: 0 0.75rem;
+}
+
+.month-grid-nav-button:focus-visible,
+.month-grid-cell:focus-visible {
+  outline: 3px solid #0b3d91;
+  outline-offset: 2px;
+}
+
+.month-grid-weekdays,
+.month-grid-cells {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(44px, 1fr));
+  gap: 4px;
+}
+
+.month-grid-weekdays {
+  margin-top: 0.75rem;
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+.month-grid-cells {
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.month-grid-item {
+  display: flex;
+}
+
+.month-grid-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 64px;
+  padding: 2px;
+  font-size: 0.875rem;
+}
+
+.month-grid-cell:disabled {
+  color: #4d4d4d;
+  background: #ffffff;
+  border-style: dashed;
+  cursor: not-allowed;
+}
+
+.month-grid-unavailable,
+.day-marker-text {
+  font-size: 0.75rem;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.day-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.day-marker-icon {
+  font-size: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .month-grid *,
+  .month-grid *::before,
+  .month-grid *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

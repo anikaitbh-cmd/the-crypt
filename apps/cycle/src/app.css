@@ -1,0 +1,71 @@
+/* Global base styles. Component styles live next to their components. */
+:root {
+  --color-bg: #ffffff;
+  --color-surface: #f1f3f4;
+  --color-text: #1f2328; /* 15.8:1 on --color-bg */
+  --color-muted: #57606a; /* 6.3:1 on --color-bg */
+  --color-accent: #0b5cad; /* 6.9:1 on --color-bg */
+  --color-on-accent: #ffffff; /* 6.9:1 on --color-accent */
+  --color-error: #a40e26; /* 7.6:1 on --color-bg; always paired with text */
+  --color-focus: #0b5cad;
+  --min-target: 44px;
+  font-family: system-ui, sans-serif;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+button,
+input,
+select,
+textarea,
+[role='button'] {
+  min-height: var(--min-target);
+  min-width: var(--min-target);
+  font: inherit;
+}
+
+a {
+  color: var(--color-accent);
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--min-target);
+  min-width: var(--min-target);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Errors and confirmations are always text; colour is only a second cue. */
+[role='alert'] {
+  color: var(--color-error);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Log navigation shell */
+.log-main {
+  padding: 8px;
+}
+.log-errors {
+  color: var(--color-error);
+}

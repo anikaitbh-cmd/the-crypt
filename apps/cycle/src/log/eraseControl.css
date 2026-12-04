@@ -1,0 +1,18 @@
+.erase-control button,
+.erase-control input {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.erase-control-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.erase-control button:focus-visible,
+.erase-control input:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}

@@ -1,0 +1,77 @@
+.wx-search {
+  max-width: 480px;
+  margin: 16px auto;
+  padding: 0 12px;
+}
+
+.wx-search-label {
+  display: block;
+  margin-bottom: 4px;
+  color: #1f2328; /* 15.8:1 on white */
+}
+
+.wx-search-row {
+  display: flex;
+  gap: 8px;
+}
+
+.wx-search-input {
+  flex: 1;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  font: inherit;
+  color: #1f2328;
+  background: #ffffff;
+  border: 1px solid #57606a;
+  border-radius: 8px;
+}
+
+.wx-search-button,
+.wx-link-button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 16px;
+  font: inherit;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.wx-search-button {
+  color: #ffffff; /* 6.9:1 on #0b5cad */
+  background: #0b5cad;
+  border: 1px solid #0b5cad;
+}
+
+.wx-link-button {
+  margin-top: 8px;
+  color: #0b5cad; /* 6.9:1 on white */
+  background: none;
+  border: none;
+  text-decoration: underline;
+}
+
+.wx-search-input:focus-visible,
+.wx-search-button:focus-visible,
+.wx-link-button:focus-visible {
+  outline: 3px solid #0b5cad;
+  outline-offset: 2px;
+}
+
+.wx-search-status {
+  min-height: 24px;
+  margin-top: 8px;
+}
+
+.wx-no-results {
+  margin: 0;
+  color: #57606a; /* 6.3:1 on white */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wx-search *,
+  .wx-search {
+    animation: none !important;
+    transition: none !important;
+  }
+}
