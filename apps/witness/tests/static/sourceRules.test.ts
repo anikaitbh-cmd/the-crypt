@@ -148,4 +148,11 @@ describe('built output', () => {
       expect(leftovers, relative(outDir, file)).toEqual([]);
     }
   });
+  it('has no "fetch(" call in the JS bundles', () => {
+    const bundles = builtFiles.filter((file) => file.endsWith('.js'));
+    expect(bundles.length).toBeGreaterThan(0);
+    for (const file of bundles) {
+      expect(readFileSync(file, 'utf8'), relative(outDir, file)).not.toContain('fetch(');
+    }
+  });
 });

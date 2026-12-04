@@ -41,6 +41,8 @@ export default defineConfig({
   build: {
     outDir: resolve(appRoot, 'dist'),
     emptyOutDir: true,
+    // The preload polyfill calls fetch() on same-origin links, which connect-src 'none' blocks.
+    modulePreload: { polyfill: false },
   },
   test: {
     environment: 'jsdom',
