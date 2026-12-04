@@ -1,0 +1,802 @@
+{
+  "pbtResults": {
+    "1.2 Write property tests for the hash chain helper": {
+      "status": "passed",
+      "lastRunTimestamp": 1796361675629
+    },
+    "2.2 Write property test for `hasVault`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796361724390
+    },
+    "7.2 Write property tests for the engine": {
+      "status": "passed",
+      "lastRunTimestamp": 1796362334776
+    },
+    "9.2 Write property tests for the entry store": {
+      "status": "passed",
+      "lastRunTimestamp": 1796362354842
+    },
+    "7.4 Write property test for `classifyEqualsPress`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796362396779
+    },
+    "9.4 Write tests for the entry form": {
+      "status": "passed",
+      "lastRunTimestamp": 1796362464926
+    },
+    "10.2 Write tests for the integrity view": {
+      "status": "passed",
+      "lastRunTimestamp": 1796362531068
+    },
+    "10.4 Write tests for demo tampering": {
+      "status": "passed",
+      "lastRunTimestamp": 1796362586464
+    }
+  },
+  "executionHistory": {
+    "1.1 Implement `hashChain.ts` and export it": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361596240
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361600490
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361627107
+      }
+    ],
+    "1.2 Write property tests for the hash chain helper": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361596285
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361629141
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361681795
+      }
+    ],
+    "2.1 Implement `hasVault(dbName)`": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361596319
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361629666
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361681187
+      }
+    ],
+    "2.2 Write property test for `hasVault`": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361596350
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361686399
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361730901
+      }
+    ],
+    "3.1 Implement `VaultHandle.verifyPassphrase`": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361596380
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361686447
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361731620
+      }
+    ],
+    "3.2 Write property tests for `verifyPassphrase`": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361596409
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361733628
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361807081
+      }
+    ],
+    "3.3 Write example tests for `verifyPassphrase` error paths": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361596442
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361734628
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361807508
+      }
+    ],
+    "4.1 Add the optional `onExternalUnlock` prop": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361596475
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361735120
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361807029
+      }
+    ],
+    "4.2 Write tests for the `Disguise` extension": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361596504
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361809361
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361847780
+      }
+    ],
+    "5. Checkpoint - crypt-core additions": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361596547
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361853482
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361877547
+      }
+    ],
+    "6.1 Create the workspace package and build config": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361596572
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361879279
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361946779
+      }
+    ],
+    "7.1 Implement `calculatorEngine.ts`": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361596599
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362228447
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362295547
+      }
+    ],
+    "7.2 Write property tests for the engine": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361596628
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362299893
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362367372
+      }
+    ],
+    "7.3 Implement `PasscodeGate.ts`": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361596663
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362228798
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362294014
+      }
+    ],
+    "7.4 Write property test for `classifyEqualsPress`": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361596696
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362370191
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362411016
+      }
+    ],
+    "7.5 Implement `Calculator.tsx`": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361596727
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362299956
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362366929
+      }
+    ],
+    "8.1 Implement `passcodeRules.ts` and `SetupScreen.tsx`": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361596757
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362229834
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362293412
+      }
+    ],
+    "8.2 Write tests for setup": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361596789
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362300618
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362365925
+      }
+    ],
+    "9.1 Implement `entryTypes.ts` and `entryStore.ts`": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361596819
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362230374
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362295009
+      }
+    ],
+    "9.2 Write property tests for the entry store": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361596848
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362301616
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362364946
+      }
+    ],
+    "9.3 Implement `EntryForm.tsx` with validation": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361596881
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362302081
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362364434
+      }
+    ],
+    "9.4 Write tests for the entry form": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361596912
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362414324
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362473521
+      }
+    ],
+    "9.5 Implement `EntryList.tsx`": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361596944
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362370707
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362411405
+      }
+    ],
+    "10.1 Implement `IntegrityView.tsx`": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361596977
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362414958
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362472563
+      }
+    ],
+    "10.2 Write tests for the integrity view": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361597009
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362477803
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362540651
+      }
+    ],
+    "10.3 Implement demo mode and `simulateTamper.ts`": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361597040
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362478033
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362541640
+      }
+    ],
+    "10.4 Write tests for demo tampering": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361597082
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362546103
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362597353
+      }
+    ],
+    "11.1 Implement `ExportPanel.tsx`": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361597110
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362478686
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362542633
+      }
+    ],
+    "11.2 Implement `ExorcisePanel.tsx`": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361597138
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362479426
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362543339
+      }
+    ],
+    "11.3 Implement `Settings.tsx` with Export and Erase everything only": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361597166
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362546780
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362597886
+      }
+    ],
+    "11.4 Write tests for settings": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361597194
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362600717
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362657109
+      }
+    ],
+    "12.1 Implement `Log.tsx`": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361597223
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362601343
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362657652
+      }
+    ],
+    "12.2 Implement `main.tsx` and `App.tsx`": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361597258
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362660146
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362743770
+      }
+    ],
+    "12.3 Write wiring tests": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361597290
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362743821
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362855809
+      }
+    ],
+    "13. Checkpoint - Witness app works end to end with export only": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361597323
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362856248
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362891420
+      }
+    ],
+    "14.1 Write axe-core accessibility tests": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361597356
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362892339
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796366526414
+      }
+    ],
+    "14.2 Write Playwright end-to-end tests": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361597387
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362893340
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796366594331
+      }
+    ],
+    "14.3 Write static source and build checks": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361597422
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362894023
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796366594773
+      }
+    ],
+    "15. Checkpoint - required scope complete": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361597454
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796366597219
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796366634340
+      }
+    ],
+    "17. Final checkpoint": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361597488
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796366636904
+      },
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796366674272
+      }
+    ],
+    "1. Add the hash chain helper to crypt-core": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361681831
+      }
+    ],
+    "2. Add `hasVault` to crypt-core": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361730933
+      }
+    ],
+    "3. Add `verifyPassphrase` to crypt-core": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361807541
+      }
+    ],
+    "4. Extend `Disguise` with `onExternalUnlock`": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361847816
+      }
+    ],
+    "6. Scaffold `apps/witness`": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796361946815
+      }
+    ],
+    "8. First-run setup": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362365956
+      }
+    ],
+    "7. Calculator decoy": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362411052
+      }
+    ],
+    "9. Log entries": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362473563
+      }
+    ],
+    "10. Integrity view and demo tampering": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362597398
+      }
+    ],
+    "11. Settings: Export and Erase everything": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362657148
+      }
+    ],
+    "12. Wire the app together": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796362855839
+      }
+    ],
+    "14. Accessibility, network, and browser tests": [
+      {
+        "executionId": "ccd496fd-5f15-466d-8f0f-64a5e9364ab6",
+        "chatSessionId": "sess_32cfa2d6-7f6f-40e6-840c-177ef3c4a273",
+        "timestamp": 1796366594801
+      }
+    ]
+  }
+}

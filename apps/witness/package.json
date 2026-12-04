@@ -1,0 +1,21 @@
+{
+  "name": "@crypt/witness",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "e2e": "vite build && playwright test"
+  },
+  "dependencies": {
+    "@crypt/core": "*"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1"
+  }
+}

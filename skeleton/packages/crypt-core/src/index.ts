@@ -16,7 +16,7 @@ export { encryptRecord, decryptRecord } from './crypto.js';
 export type { SealedRecord } from './crypto.js';
 
 // Vault
-export { openVault } from './vault.js';
+export { openVault, hasVault } from './vault.js';
 export type { VaultHandle, VaultState, RecordId, OpenVaultOptions } from './vault.js';
 
 // Export / import
@@ -24,6 +24,10 @@ export { writeHeader, parseHeader } from './exportFormat.js';
 export type { ExportHeader } from './exportFormat.js';
 export { exportVault, importVault } from './exportImport.js';
 export type { ExportOptions, ImportOptions } from './exportImport.js';
+
+// Hash chain
+export { computeEntryHash, verifyChain, GENESIS_HASH } from './hashChain.js';
+export type { EntryContent, ChainEntry } from './hashChain.js';
 
 // Components and hooks
 export { Disguise } from './components/Disguise.js';

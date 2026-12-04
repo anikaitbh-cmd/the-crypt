@@ -27,6 +27,10 @@ export interface DisguiseProps {
   gesture: GestureConfig;
   realApp: ReactNode;
   vault: VaultHandle;
+  /** Optional. Called once on mount with `requestUnlockedMode`, which moves
+   *  straight to `unlocked` (for decoys that already unlocked the vault
+   *  themselves). */
+  onExternalUnlock?: (requestUnlockedMode: () => void) => void;
 }
 
 const css = `
@@ -43,12 +47,28 @@ const css = `
 `;
 
 function DisguiseInner(props: DisguiseProps) {
-  const { decoy, decoyTitle, gesture, realApp, vault } = props;
+  const { decoy, decoyTitle, gesture, realApp, vault, onExternalUnlock } = props;
   const [mode, setMode] = useState<Mode>('decoy');
   const [passphrase, setPassphrase] = useState('');
   const [hint, setHint] = useState(false);
   const busy = useRef(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const externalUnlockRef = useRef(onExternalUnlock);
+  const externalUnlockCalled = useRef(false);
+
+  // Same effect as a successful prompt submit: clear entry state, go unlocked.
+  const requestUnlockedMode = useCallback(() => {
+    setPassphrase('');
+    setHint(false);
+    setMode('unlocked');
+  }, []);
+
+  // Call onExternalUnlock exactly once on mount, if provided.
+  useEffect(() => {
+    if (externalUnlockCalled.current) return;
+    externalUnlockCalled.current = true;
+    externalUnlockRef.current?.(requestUnlockedMode);
+  }, [requestUnlockedMode]);
 
   // Pin the title on mount, every transition, and unmount.
   useEffect(() => {

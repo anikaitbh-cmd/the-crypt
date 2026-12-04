@@ -80,11 +80,11 @@ export interface DisguiseProps {
    *  already unlocked the vault itself, to move straight to `unlocked`
    *  without going through the gesture/prompt flow. Omitting it preserves
    *  every existing caller's behavior exactly. */
-  onExternalUnlock?: (register: (requestUnlockedMode: () => void) => void) => void;
+  onExternalUnlock?: (requestUnlockedMode: () => void) => void;
 }
 ```
 
-`Disguise` calls `onExternalUnlock` once, on mount, handing the decoy a `requestUnlockedMode` callback (via a ref-registration callback rather than a prop the decoy must forward, so the Calculator's own prop surface stays about calculator buttons, not about Disguise internals). Calling it sets `mode` to `'unlocked'` exactly like a successful `submit` in the existing prompt flow — same effect, same cleanup, same `QuickExit` mounting. Existing callers that never pass `onExternalUnlock` are unaffected: the registration call simply never happens. This keeps `Disguise`'s existing gesture/prompt path completely intact (Requirement 3.8) and is the only crypt-core API shape change needed for Requirement 3.
+`Disguise` calls `onExternalUnlock(requestUnlockedMode)` once, on mount, passing the callback directly. The caller stores it (for example in a ref) and hands it to the decoy, so the Calculator's own prop surface stays about calculator buttons, not about Disguise internals. Calling it sets `mode` to `'unlocked'` exactly like a successful `submit` in the existing prompt flow — same effect, same cleanup, same `QuickExit` mounting. Existing callers that never pass `onExternalUnlock` are unaffected: the registration call simply never happens. This keeps `Disguise`'s existing gesture/prompt path completely intact (Requirement 3.8) and is the only crypt-core API shape change needed for Requirement 3.
 
 ### Settings and the export/import split
 

@@ -66,6 +66,21 @@ export interface VaultHandle {
   unlock(passphrase: string): Promise<void>;
 
   /**
+   * Check a passphrase against the stored salt and verifier without
+   * changing anything.
+   *
+   * Resolves `true` only if the passphrase decrypts the stored verifier to
+   * the expected plaintext. Resolves `false` for a wrong passphrase, a
+   * missing salt or verifier, or any derivation or decryption failure.
+   * Never creates a vault, never writes, never changes `state` or
+   * `session.key`, and registers nothing with the reference tracker.
+   * Valid in every state except `exorcised`.
+   *
+   * @throws {VaultExorcisedError} Called after, or interrupted by, exorcise.
+   */
+  verifyPassphrase(passphrase: string): Promise<boolean>;
+
+  /**
    * Encrypt and store a record. The record `id` is used if present in the
    * object; otherwise `crypto.randomUUID()` is assigned. Returns the id.
    *
@@ -234,6 +249,25 @@ function releaseAllRefs(box: VaultBox): void {
   box.session.key = null;
 }
 
+// ─── hasVault ─────────────────────────────────────────────────────────────────
+
+/**
+ * Report whether the named database already holds a vault (a stored salt).
+ *
+ * Read only: never writes a salt or verifier, never derives a key, and
+ * never reads the verifier. The connection is closed before returning.
+ *
+ * Requirements: 3.1
+ */
+export async function hasVault(dbName: string): Promise<boolean> {
+  const db = await openDb(dbName);
+  try {
+    return (await readSalt(db)) !== undefined;
+  } finally {
+    db.close();
+  }
+}
+
 // ─── openVault ────────────────────────────────────────────────────────────────
 
 /**
@@ -340,6 +374,59 @@ export function openVault(dbName: string, options: OpenVaultOptions = {}): Vault
         box.session.key = key;
         box.session = applyTransition(box.session, 'unlock');
       }
+    },
+
+    // ── verifyPassphrase ─────────────────────────────────────────────────────
+
+    async verifyPassphrase(passphrase: string): Promise<boolean> {
+      const assertNotExorcised = (): void => {
+        if (isExorcised(box.session)) {
+          throw new VaultExorcisedError();
+        }
+      };
+      assertNotExorcised();
+
+      const db = await ensureDb(box);
+      assertNotExorcised();
+
+      const salt = await readSalt(db);
+      assertNotExorcised();
+      if (salt === undefined) {
+        return false;
+      }
+
+      const stored = await readVerifier(db);
+      assertNotExorcised();
+      if (stored === undefined) {
+        return false;
+      }
+
+      // The derived key is local only: never assigned to the session and
+      // never registered with the tracker. It goes out of scope on return.
+      let key: CryptoKey | null = null;
+      try {
+        key = await deriveKey(passphrase, salt, iterations);
+      } catch {
+        assertNotExorcised();
+        return false;
+      }
+      assertNotExorcised();
+
+      let matches = false;
+      try {
+        const plaintext = await decryptRecord(key, {
+          id: VERIFIER_ID,
+          iv: stored.iv,
+          ciphertext: stored.ciphertext,
+        });
+        matches = plaintext === VERIFIER_PLAINTEXT;
+      } catch {
+        matches = false;
+      } finally {
+        key = null;
+      }
+      assertNotExorcised();
+      return matches;
     },
 
     // ── put ──────────────────────────────────────────────────────────────────

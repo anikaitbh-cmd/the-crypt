@@ -149,6 +149,57 @@ describe('tab title', () => {
   });
 });
 
+describe('Disguise onExternalUnlock', () => {
+  // Requirement 3.8
+  function renderWithExternal(vault: VaultHandle, onExternalUnlock?: (r: () => void) => void) {
+    return render(
+      <Disguise
+        vault={vault}
+        decoyTitle={TITLE}
+        gesture={GESTURE}
+        decoy={
+          <div data-testid="decoy">
+            <button type="button">1</button>
+          </div>
+        }
+        realApp={<div data-testid="real-app">secret</div>}
+        {...(onExternalUnlock ? { onExternalUnlock } : {})}
+      />,
+    );
+  }
+
+  it('is called once on mount, and the registered callback mounts the real app and QuickExit', async () => {
+    const vault = newVault();
+    await vault.unlock(PASS);
+    let request: (() => void) | undefined;
+    const spy = vi.fn((r: () => void) => {
+      request = r;
+    });
+    renderWithExternal(vault, spy);
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect(screen.queryByTestId('real-app')).toBeNull();
+
+    act(() => request!());
+    expect(await screen.findByTestId('real-app')).toBeTruthy();
+    expect(screen.queryByTestId('decoy')).toBeNull();
+    expect(document.title).toBe(TITLE);
+
+    // QuickExit is mounted: Esc locks the vault and returns the decoy.
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(vault.state).toBe('locked');
+    await screen.findByTestId('decoy');
+    expect(screen.queryByTestId('real-app')).toBeNull();
+  });
+
+  it('keeps the gesture and prompt flow unchanged when the prop is omitted', async () => {
+    renderWithExternal(newVault());
+    expect(screen.getByTestId('decoy')).toBeTruthy();
+    expect(screen.queryByLabelText('Code')).toBeNull();
+    await unlockViaUi();
+    expect(screen.queryByTestId('decoy')).toBeNull();
+  });
+});
+
 describe('QuickExit', () => {
   it('Esc locks the vault, unmounts the real app, returns the decoy, and keeps data on disk', async () => {
     const vault = newVault();

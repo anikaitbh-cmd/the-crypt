@@ -1,0 +1,217 @@
+:root {
+  --color-bg: #ffffff;
+  --color-surface: #f1f3f4;
+  --color-text: #1f2328; /* 15.8:1 on --color-bg */
+  --color-muted: #57606a; /* 6.3:1 on --color-bg, 5.6:1 on --color-surface */
+  --color-accent: #0b5cad; /* 6.9:1 on --color-bg */
+  --color-on-accent: #ffffff; /* 6.9:1 on --color-accent */
+  --color-error: #a40e26; /* 7.6:1 on --color-bg; always paired with text */
+  --color-focus: #0b5cad;
+  --min-target: 44px;
+  font-family: system-ui, sans-serif;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+button,
+input,
+textarea,
+select,
+[role='button'] {
+  min-height: var(--min-target);
+  min-width: var(--min-target);
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--color-accent);
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--min-target);
+  min-width: var(--min-target);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Calculator */
+.calc {
+  max-width: 320px;
+  margin: 16px auto;
+  padding: 12px;
+  background: var(--color-surface);
+  border-radius: 8px;
+}
+
+.calc-display {
+  display: block;
+  min-height: 64px;
+  padding: 12px;
+  margin-bottom: 12px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 2rem;
+  text-align: right;
+  overflow-x: auto;
+  white-space: nowrap;
+  border-radius: 4px;
+}
+
+.calc-keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.calc-key {
+  min-height: var(--min-target);
+  min-width: var(--min-target);
+  padding: 12px 0;
+  font-size: 1.25rem;
+  background: var(--color-bg);
+  color: var(--color-text);
+  border: 1px solid var(--color-muted);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.calc-key-operator,
+.calc-key-clear {
+  border-width: 2px;
+  color: var(--color-accent);
+}
+
+.calc-key-equals {
+  grid-row: span 2;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  border-color: var(--color-accent);
+}
+
+.calc-key:disabled {
+  cursor: default;
+  opacity: 1;
+}
+/* Entry form */
+.entry-form > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.entry-form-errors {
+  color: var(--color-error);
+}
+.entry-form-errors p {
+  margin: 0 0 4px;
+}
+/* Entry list */
+.entry-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.entry-list-item {
+  padding: 8px 0;
+  border-bottom: 1px solid currentColor;
+}
+.entry-list-description,
+.entry-list-location {
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* Integrity view */
+.integrity-view dl {
+  margin: 0;
+}
+.integrity-view dd {
+  margin: 0 0 8px;
+}
+.integrity-description {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.integrity-note {
+  margin-top: 12px;
+}
+/* Export panel */
+.export-panel-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.export-panel button {
+  min-width: 44px;
+  min-height: 44px;
+}
+.export-panel-status {
+  margin: 8px 0 0;
+}
+/* Integrity demo controls */
+.integrity-demo {
+  margin-top: 12px;
+}
+
+/* Exorcise panel */
+.exorcise-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.exorcise-message {
+  color: var(--color-error);
+  min-height: 1.5em;
+}
+/* Log navigation */
+.log-nav {
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  border-bottom: 1px solid var(--color-muted);
+}
+.log-nav-button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 16px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  border: 1px solid var(--color-muted);
+  border-radius: 4px;
+}
+.log-nav-button[aria-current='page'] {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  border-color: var(--color-accent);
+  font-weight: bold;
+  text-decoration: underline;
+}
+.log-main {
+  padding: 8px;
+}
