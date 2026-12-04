@@ -5,11 +5,16 @@
  * plaintext reference, no IndexedDB access), then `onExit()` so the parent
  * resets to the decoy. It never calls exorcise: the vault on disk stays intact.
  *
- * Requirements: 6.4, 6.6
+ * Triple-tap counts only taps on empty background. Taps whose target is inside
+ * an interactive element (button, a, input, select, textarea, label, role
+ * button/checkbox/radio, contenteditable) are ignored.
+ *
+ * Requirements: 6.4, 6.6, 6.7
  */
 
 import { useEffect, useRef } from 'react';
 import type { VaultHandle } from '../vault.js';
+import { isInteractiveTarget } from './interactiveTarget.js';
 
 /** Number of taps that triggers a quick exit. */
 const TAP_COUNT = 3;
@@ -30,6 +35,9 @@ export function QuickExit({ vault, onExit }: QuickExitProps): null {
     const trigger = (): void => {
       vault.lock();
       onExitRef.current();
+      // The decoy opens at the top, not wherever the real app was scrolled to.
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
     };
 
     const onKeyDown = (event: KeyboardEvent): void => {
@@ -45,6 +53,8 @@ export function QuickExit({ vault, onExit }: QuickExitProps): null {
 
     const onPointerDown = (event: PointerEvent): void => {
       if (!event.isPrimary) return;
+      // Taps on the app's own controls are normal use, not a panic gesture.
+      if (isInteractiveTarget(event.target)) return;
       const now = Date.now();
       taps = taps.filter((time) => now - time <= TAP_WINDOW_MS);
       taps.push(now);

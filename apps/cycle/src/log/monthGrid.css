@@ -1,101 +1,113 @@
-.month-grid {
-  color: #1a1a1a;
-  background: #ffffff;
-  max-width: 40rem;
-}
-
 .month-grid-nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 8px;
 }
-
 .month-grid-heading {
   margin: 0;
-  font-size: 1.125rem;
+  font-size: 1.15rem;
+  text-align: center;
 }
-
 .month-grid-nav-button,
 .month-grid-cell {
   min-width: 44px;
   min-height: 44px;
   font: inherit;
-  color: #1a1a1a;
-  background: #f0f0f0;
-  border: 1px solid #595959;
-  border-radius: 4px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
   cursor: pointer;
 }
-
 .month-grid-nav-button {
-  padding: 0 0.75rem;
+  padding: 0 10px;
+  font-size: 0.875rem;
 }
-
 .month-grid-nav-button:focus-visible,
 .month-grid-cell:focus-visible {
-  outline: 3px solid #0b3d91;
+  outline: 3px solid var(--color-focus);
   outline-offset: 2px;
 }
-
 .month-grid-weekdays,
 .month-grid-cells {
   display: grid;
-  grid-template-columns: repeat(7, minmax(44px, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 4px;
 }
-
 .month-grid-weekdays {
-  margin-top: 0.75rem;
+  margin-top: 12px;
+  color: var(--color-muted);
   text-align: center;
-  font-size: 0.875rem;
+  font-size: 0.8rem;
+  font-weight: 600;
 }
-
 .month-grid-cells {
-  margin: 0.25rem 0 0;
+  margin: 4px 0 0;
   padding: 0;
   list-style: none;
 }
-
 .month-grid-item {
   display: flex;
+  min-width: 0;
 }
-
 .month-grid-cell {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
   width: 100%;
-  min-height: 64px;
-  padding: 2px;
-  font-size: 0.875rem;
+  min-height: 72px;
+  padding: 4px 1px;
+  font-size: 0.95rem;
 }
-
 .month-grid-cell:disabled {
-  color: #4d4d4d;
-  background: #ffffff;
+  color: var(--color-muted);
+  background: var(--color-bg);
   border-style: dashed;
   cursor: not-allowed;
 }
-
-.month-grid-unavailable,
-.day-marker-text {
-  font-size: 0.75rem;
-  line-height: 1.1;
-  overflow-wrap: anywhere;
+/* Selected day: tinted fill, thick border and a check mark, so it is not shown by color alone. */
+.month-grid-cell[aria-pressed='true'] {
+  background: var(--color-tint);
+  border: 3px solid var(--color-accent);
+  font-weight: 700;
 }
-
+.month-grid-cell[aria-pressed='true'] .month-grid-day {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.month-grid-selected-mark {
+  position: absolute;
+  top: 0;
+  right: 3px;
+  color: var(--color-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+/* Unavailable days are marked by the dashed border and the disabled state; the label stays in the accessible name. */
+.month-grid-unavailable {
+  display: none;
+}
+.day-marker-text {
+  font-size: 0.625rem;
+  font-weight: 500;
+  line-height: 1.15;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
 .day-marker {
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 1px;
+  max-width: 100%;
 }
-
 .day-marker-icon {
-  font-size: 1rem;
+  font-size: 1.1rem;
+  line-height: 1;
 }
-
 @media (prefers-reduced-motion: reduce) {
   .month-grid *,
   .month-grid *::before,

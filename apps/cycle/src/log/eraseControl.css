@@ -16,3 +16,13 @@
   outline: 3px solid currentColor;
   outline-offset: 2px;
 }
+.erase-control-field input {
+  width: 100%;
+}
+.erase-control button + button {
+  margin-left: 8px;
+}
+.erase-control-message {
+  color: var(--color-error);
+  font-weight: 600;
+}

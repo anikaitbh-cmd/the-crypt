@@ -120,12 +120,14 @@ crypt-core is the shared TypeScript package (`skeleton/packages/crypt-core`) tha
 4. WHEN the Esc key is pressed or a triple-tap is registered WHILE the real app is visible, THE QuickExit component SHALL return to the Decoy and SHALL drop the in-memory key and clear all visible real-app state immediately.
 5. WHILE the real app is visible, THE crypt-core SHALL keep the browser tab title matching the Decoy at all times.
 6. WHEN the real app is exited via QuickExit, THE vault on disk SHALL remain encrypted and intact (QuickExit hides; exorcise destroys).
+7. THE QuickExit component SHALL NOT count a tap toward the triple-tap WHEN the tap target is inside an interactive element (`button`, `a`, `input`, `select`, `textarea`, `label`, `[role=button]`, `[role=checkbox]`, `[role=radio]`, or `[contenteditable]`); taps on empty background SHALL still count, and the Esc key SHALL behave unchanged.
 
 #### Correctness Properties (fast-check)
 
 - **P6.1 QuickExit drops the key**: For all sequences of user actions ending in QuickExit, the in-memory key registry reports zero live keys and `get(recordId)` returns `VaultLockedError` (model-based: a state machine over actions `{unlock, get, put, quickExit, exorcise}` checked against a reference model).
 - **P6.2 Decoy-first rendering**: For all render sequences, the first visible frame is the Decoy component and the real app's DOM is absent until a successful unlock (confluence: interleavings of Decoy interactions and gesture steps all end in the same state).
 - **P6.3 QuickExit preserves the vault**: For all vaults, `put(r)` followed by `quickExit()` followed by unlock with the correct passphrase returns `r` (write persists across exit; contrast with exorcise, which destroys).
+- **P6.4 Interactive taps never exit**: For all sequences of primary taps whose targets are interactive elements (or descendants of them), QuickExit never fires; for all three background taps within the 800 ms window, it always fires.
 
 ### Requirement 7: Zero Network Requests
 

@@ -8,6 +8,8 @@ export interface MonthGridProps {
   records: readonly DayRecord[];
   /** Local "today". Cells after it are disabled. The grid opens on this date's month. */
   today: Date;
+  /** The date shown in the day form. Its cell is marked as selected. */
+  selected?: DateKey;
   /** Called with the date key of an enabled cell the user selects. */
   onSelectDate: (dateKey: DateKey) => void;
 }
@@ -56,7 +58,7 @@ function markerText(record: DayRecord): string {
   return symptoms === '' ? base : `${base}, ${symptoms}`;
 }
 
-export function MonthGrid({ records, today, onSelectDate }: MonthGridProps) {
+export function MonthGrid({ records, today, selected, onSelectDate }: MonthGridProps) {
   const [shown, setShown] = useState({
     year: today.getFullYear(),
     month: today.getMonth() + 1,
@@ -115,6 +117,7 @@ export function MonthGrid({ records, today, onSelectDate }: MonthGridProps) {
                 className="month-grid-cell"
                 data-date-key={cell.dateKey}
                 disabled={cell.disabled}
+                aria-pressed={selected === cell.dateKey}
                 // Each name starts with the cell's visible text so it contains the label (WCAG 2.5.3).
                 aria-label={
                   cell.disabled
@@ -128,6 +131,11 @@ export function MonthGrid({ records, today, onSelectDate }: MonthGridProps) {
                 <span className="month-grid-day" aria-hidden="true">
                   {day}
                 </span>{' '}
+                {selected === cell.dateKey && (
+                  <span className="month-grid-selected-mark" aria-hidden="true">
+                    ✓
+                  </span>
+                )}
                 {cell.disabled && (
                   <span className="month-grid-unavailable" aria-hidden="true">
                     Unavailable

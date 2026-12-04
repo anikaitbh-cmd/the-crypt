@@ -71,6 +71,7 @@ The CSP is only added to production builds, so the dev server still works.
 - The decoy protects against someone looking at or picking up the phone. A forensic copy of the device can brute-force a short numeric passcode, so use a long one if that's the risk.
 - The hash chain can't detect deletion of the newest entry. Compare against an earlier export for that.
 - Export works. Import is designed in the spec but not built yet.
+- Cycle's passphrase goes into a normal-looking search box, so it's visible while typed. A password field would give the disguise away.
 - The demo URLs name the project. A real deployment should use a domain that says nothing.
 
 ## License

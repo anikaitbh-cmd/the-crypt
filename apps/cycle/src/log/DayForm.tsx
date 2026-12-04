@@ -14,18 +14,21 @@ export interface DayFormProps {
   today?: Date;
   /** Called after a record has been written. */
   onSaved?: (dateKey: DateKey) => void;
+  /** Called when the person picks another date in the form. */
+  onDateChange?: (dateKey: DateKey) => void;
 }
 
-const FLOW_OPTIONS: ReadonlyArray<{ value: FlowLevel; label: string }> = [
-  { value: 'none', label: 'None' },
-  { value: 'light', label: 'Light' },
-  { value: 'medium', label: 'Medium' },
-  { value: 'heavy', label: 'Heavy' },
+/** Each level has its own icon shape and a text label, so it is never shown by color alone. */
+const FLOW_OPTIONS: ReadonlyArray<{ value: FlowLevel; label: string; icon: string }> = [
+  { value: 'none', label: 'None', icon: '○' },
+  { value: 'light', label: 'Light', icon: '◔' },
+  { value: 'medium', label: 'Medium', icon: '◑' },
+  { value: 'heavy', label: 'Heavy', icon: '●' },
 ];
 
 const MOOD_VALUES: readonly MoodRating[] = [1, 2, 3, 4, 5];
 
-export function DayForm({ vault, dateKey, today, onSaved }: DayFormProps) {
+export function DayForm({ vault, dateKey, today, onSaved, onDateChange }: DayFormProps) {
   const [date, setDate] = useState<DateKey>(dateKey);
   const [flow, setFlow] = useState<FlowLevel>('none');
   const [mood, setMood] = useState<MoodRating | null>(null);
@@ -109,7 +112,10 @@ export function DayForm({ vault, dateKey, today, onSaved }: DayFormProps) {
           type="date"
           value={date}
           max={todayKey}
-          onChange={(e) => setDate(e.target.value)}
+          onChange={(e) => {
+            setDate(e.target.value);
+            onDateChange?.(e.target.value);
+          }}
         />
       </div>
       {isFuture && (
@@ -125,48 +131,56 @@ export function DayForm({ vault, dateKey, today, onSaved }: DayFormProps) {
         >
           {FLOW_OPTIONS.map((option) => (
             <option key={option.value} value={option.value}>
-              {option.label}
+              {option.icon} {option.label}
             </option>
           ))}
         </select>
       </div>
       <fieldset className="day-form-mood" disabled={unavailable}>
         <legend>Mood rating (1 to 5)</legend>
-        {MOOD_VALUES.map((value) => (
-          <label key={value} className="day-form-mood-option">
-            <input
-              type="radio"
-              name="day-mood"
-              value={value}
-              checked={mood === value}
-              onChange={() => setMood(value)}
-            />
-            {value}
-          </label>
-        ))}
+        <div className="day-form-mood-options">
+          {MOOD_VALUES.map((value) => (
+            <label key={value} className="day-form-mood-option">
+              <input
+                type="radio"
+                name="day-mood"
+                value={value}
+                checked={mood === value}
+                onChange={() => setMood(value)}
+              />
+              {value}
+            </label>
+          ))}
+        </div>
+        <div className="day-form-mood-scale" aria-hidden="true">
+          <span>1 = low</span>
+          <span>5 = high</span>
+        </div>
       </fieldset>
-      <fieldset className="day-form-symptoms" disabled={unavailable}>
+      <fieldset className="day-form-symptom-fields" disabled={unavailable}>
         <legend>Symptoms (optional)</legend>
-        {SYMPTOMS.map((symptom) => (
-          <label key={symptom} className="day-form-symptom-option">
-            <input
-              type="checkbox"
-              name="day-symptoms"
-              value={symptom}
-              checked={symptoms.includes(symptom)}
-              onChange={(e) =>
-                setSymptoms((current) =>
-                  e.target.checked
-                    ? current.includes(symptom)
-                      ? current
-                      : [...current, symptom]
-                    : current.filter((value) => value !== symptom),
-                )
-              }
-            />
-            {symptom.charAt(0).toUpperCase() + symptom.slice(1)}
-          </label>
-        ))}
+        <div className="day-form-symptoms">
+          {SYMPTOMS.map((symptom) => (
+            <label key={symptom} className="day-form-symptom-option">
+              <input
+                type="checkbox"
+                name="day-symptoms"
+                value={symptom}
+                checked={symptoms.includes(symptom)}
+                onChange={(e) =>
+                  setSymptoms((current) =>
+                    e.target.checked
+                      ? current.includes(symptom)
+                        ? current
+                        : [...current, symptom]
+                      : current.filter((value) => value !== symptom),
+                  )
+                }
+              />
+              {symptom.charAt(0).toUpperCase() + symptom.slice(1)}
+            </label>
+          ))}
+        </div>
       </fieldset>
       <div role="alert" className="day-form-errors">
         {error !== '' && <p>{error}</p>}

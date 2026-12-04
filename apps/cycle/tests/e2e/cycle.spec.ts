@@ -57,19 +57,10 @@ async function unlock(page: Page): Promise<void> {
   await expect(page.getByRole('heading', { name: 'Daily log' })).toBeVisible();
 }
 
-/**
- * Three primary taps within 800 ms are the Quick_Exit triple-tap, so taps in
- * the form are spaced out the way a person's would be.
- */
-const TAP_GAP_MS = 900;
-
 async function logToday(page: Page): Promise<void> {
   await page.getByLabel('Flow').selectOption('heavy');
-  await page.waitForTimeout(TAP_GAP_MS);
   await page.getByRole('radio', { name: '4', exact: true }).check();
-  await page.waitForTimeout(TAP_GAP_MS);
   await page.getByLabel('Cramps').check();
-  await page.waitForTimeout(TAP_GAP_MS);
   await page.getByRole('button', { name: 'Save' }).click();
   await expect(page.getByText(/Saved entry for/)).toBeVisible();
 }

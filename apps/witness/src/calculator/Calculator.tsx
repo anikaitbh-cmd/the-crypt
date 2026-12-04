@@ -18,7 +18,7 @@ interface KeySpec {
   key: CalculatorKey
   label: string
   name: string
-  kind?: 'operator' | 'equals' | 'clear'
+  kind?: 'operator' | 'equals' | 'clear' | 'zero'
 }
 
 const KEYS: KeySpec[] = [
@@ -37,7 +37,7 @@ const KEYS: KeySpec[] = [
   { key: '1', label: '1', name: '1' },
   { key: '2', label: '2', name: '2' },
   { key: '3', label: '3', name: '3' },
-  { key: '0', label: '0', name: '0' },
+  { key: '0', label: '0', name: '0', kind: 'zero' },
   { key: '.', label: '.', name: 'Decimal point' },
 ]
 

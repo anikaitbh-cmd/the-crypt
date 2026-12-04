@@ -5,6 +5,25 @@ import { findSequenceIrregularity, loadEntriesOrdered } from '../log/entryStore'
 import type { Entry } from '../log/entryTypes';
 import { simulateTampering } from './simulateTamper';
 
+/** Decorative status icon. The text beside it carries the meaning. */
+function StatusIcon({ kind }: { kind: 'ok' | 'warning' }) {
+  return (
+    <svg className="integrity-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+      {kind === 'ok' ? (
+        <>
+          <circle cx="12" cy="12" r="11" fill="currentColor" />
+          <path d="M6.5 12.5l3.5 3.5 7.5-8" className="integrity-icon-mark" />
+        </>
+      ) : (
+        <>
+          <path d="M12 2L23 21H1z" fill="currentColor" strokeLinejoin="round" />
+          <path d="M12 9v6M12 17.5v1" className="integrity-icon-mark" />
+        </>
+      )}
+    </svg>
+  );
+}
+
 export interface IntegrityViewProps {
   vault: VaultHandle;
   /** Demo mode: shows the simulate-tampering control. No edit path exists otherwise. */
@@ -81,11 +100,24 @@ export function IntegrityView({ vault, demo = false }: IntegrityViewProps) {
       <h2 id="integrity-heading">Integrity</h2>
       <div className="integrity-result" aria-live="polite">
         {state.status === 'checking' && <p>Checking chain…</p>}
-        {state.status === 'intact' && <p className="integrity-intact">Chain intact</p>}
+        {state.status === 'intact' && (
+          <div className="integrity-panel integrity-panel-ok">
+            <StatusIcon kind="ok" />
+            <div>
+              <p className="integrity-intact">Chain intact</p>
+              <p className="integrity-count">
+                {count} {count === 1 ? 'entry' : 'entries'} checked
+              </p>
+            </div>
+          </div>
+        )}
         {state.status === 'broken' && (
           <div className="integrity-broken">
-            <p>Chain broken. This is the first broken link:</p>
-            <dl>
+            <div className="integrity-panel integrity-panel-warning">
+              <StatusIcon kind="warning" />
+              <p className="integrity-title">Chain broken. This is the first broken link:</p>
+            </div>
+            <dl className="entry-card entry-card-broken">
               <dt>Sequence number</dt>
               <dd>{state.entry.seq}</dd>
               <dt>Timestamp</dt>

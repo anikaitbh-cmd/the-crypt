@@ -3,6 +3,8 @@
  * with real user-event sequences, focus ring, labels, 44px targets, contrast,
  * and prefers-reduced-motion.
  */
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, it, expect, afterEach } from 'vitest';
 import { render, screen, cleanup, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -129,9 +131,9 @@ describe('declared styles', () => {
   async function promptCss(): Promise<string> {
     renderApp(newVault());
     await openPrompt();
-    return Array.from(document.querySelectorAll('style'))
-      .map((s) => s.textContent ?? '')
-      .join('\n');
+    // The styles live in a stylesheet (an inline <style> would break style-src 'self').
+    expect(document.querySelector('style')).toBeNull();
+    return readFileSync(resolve(import.meta.dirname, '../../src/components/disguise.css'), 'utf8');
   }
 
   it('prompt input has an associated label and targets are at least 44x44', async () => {

@@ -54,11 +54,12 @@ export function Log({ vault, onErased, today }: LogProps) {
       <div role="alert" className="log-errors">
         {loadError !== '' && <p>{loadError}</p>}
       </div>
-      <MonthGrid records={records} today={now} onSelectDate={setSelected} />
+      <MonthGrid records={records} today={now} selected={selected} onSelectDate={setSelected} />
       <DayForm
         vault={vault}
         dateKey={selected}
         today={now}
+        onDateChange={setSelected}
         onSaved={() => {
           void refresh();
         }}

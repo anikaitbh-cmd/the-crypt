@@ -15,6 +15,8 @@ import type { VaultHandle } from '../vault.js';
 import { QuickExit } from './QuickExit.js';
 import { SessionProvider } from './SessionProvider.js';
 import { useGesture } from './gesture.js';
+// A real stylesheet, not an inline <style>: apps forbid inline styles (style-src 'self').
+import './disguise.css';
 import type { GestureConfig } from './gesture.js';
 
 export type { GestureConfig };
@@ -33,18 +35,6 @@ export interface DisguiseProps {
   onExternalUnlock?: (requestUnlockedMode: () => void) => void;
 }
 
-const css = `
-.cc-overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.6);z-index:2147483647}
-.cc-form{background:#fff;color:#111;padding:20px;border-radius:8px;display:flex;flex-direction:column;gap:12px;min-width:260px;font:16px system-ui,sans-serif}
-.cc-form input,.cc-form button{min-height:44px;min-width:44px;font:inherit;padding:8px 12px;border-radius:6px}
-.cc-form input{border:2px solid #444;color:#111;background:#fff}
-.cc-form button{border:2px solid #1a1a1a;cursor:pointer}
-.cc-unlock{background:#1a1a1a;color:#fff}
-.cc-cancel{background:#fff;color:#111}
-.cc-form input:focus-visible,.cc-form button:focus-visible{outline:3px solid #005fcc;outline-offset:2px}
-.cc-hint{position:fixed;bottom:12px;left:12px;background:#fff;color:#111;border:2px solid #111;padding:8px 12px;border-radius:6px;font:16px system-ui,sans-serif}
-@media (prefers-reduced-motion:reduce){.cc-overlay,.cc-form,.cc-form *{transition:none!important;animation:none!important}}
-`;
 
 function DisguiseInner(props: DisguiseProps) {
   const { decoy, decoyTitle, gesture, realApp, vault, onExternalUnlock } = props;
@@ -131,7 +121,6 @@ function DisguiseInner(props: DisguiseProps) {
 
   return (
     <>
-      <style>{css}</style>
       <div {...handlers}>{decoy}</div>
       {hint && mode === 'decoy' ? (
         <div className="cc-hint" role="status">

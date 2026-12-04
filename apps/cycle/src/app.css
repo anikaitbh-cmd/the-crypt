@@ -1,19 +1,21 @@
 /* Global base styles. Component styles live next to their components. */
 :root {
-  --color-bg: #ffffff;
-  --color-surface: #f1f3f4;
-  --color-text: #1f2328; /* 15.8:1 on --color-bg */
-  --color-muted: #57606a; /* 6.3:1 on --color-bg */
-  --color-accent: #0b5cad; /* 6.9:1 on --color-bg */
-  --color-on-accent: #ffffff; /* 6.9:1 on --color-accent */
-  --color-error: #a40e26; /* 7.6:1 on --color-bg; always paired with text */
-  --color-focus: #0b5cad;
+  --color-bg: #fbf4f1;
+  --color-surface: #ffffff;
+  --color-text: #2e2326; /* 13.9:1 on --color-bg */
+  --color-muted: #6a5860; /* 6.1:1 on --color-bg, 6.6:1 on --color-surface */
+  --color-accent: #8a3a60; /* 6.8:1 on --color-bg, 7.4:1 on --color-surface */
+  --color-on-accent: #ffffff; /* 7.4:1 on --color-accent */
+  --color-error: #9b1c2e; /* 7.4:1 on --color-bg; always paired with text */
+  --color-focus: #1b4fd8;
+  --color-border: #8f7f86; /* 3.8:1 on --color-surface, for control borders */
+  --color-card-border: #ecdcd8;
+  --color-tint: #f6e6ea; /* selected and hover fill; --color-text is 12.2:1 on it */
   --min-target: 44px;
-  font-family: system-ui, sans-serif;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: var(--color-text);
   background: var(--color-bg);
 }
-
 * {
   box-sizing: border-box;
 }
@@ -22,6 +24,7 @@ body {
   margin: 0;
   background: var(--color-bg);
   color: var(--color-text);
+  line-height: 1.5;
 }
 
 button,
@@ -62,10 +65,59 @@ a {
   }
 }
 
-/* Log navigation shell */
+/* Log screen: one centered column of cards */
 .log-main {
-  padding: 8px;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 20px 12px 48px;
+}
+.log-main > h1 {
+  margin: 0 0 16px;
+  font-size: 1.6rem;
+}
+.log-main h2 {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
 }
 .log-errors {
   color: var(--color-error);
+  font-weight: 600;
+}
+.month-grid,
+.day-form,
+.erase-control {
+  margin-bottom: 16px;
+  padding: 16px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-card-border);
+  border-radius: 18px;
+  box-shadow: 0 1px 2px rgb(46 35 38 / 8%);
+}
+label {
+  font-weight: 600;
+}
+input:not([type='checkbox']):not([type='radio']),
+select {
+  width: 100%;
+  padding: 8px 12px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+button {
+  padding: 0 18px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  cursor: pointer;
+}
+button[type='submit'] {
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  font-weight: 600;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.7;
 }

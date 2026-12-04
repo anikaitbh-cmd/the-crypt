@@ -1,41 +1,91 @@
+/* Sky colors. White text on the lightest stop is 5.4:1; on the card tint it is higher. */
+body:has(.wx-weather) {
+  background: #123a6b;
+}
 .wx-weather {
-  max-width: 480px;
-  margin: 0 auto;
-  padding: 16px 12px;
-  color: #1f2328; /* 15.8:1 on white */
-  background: #ffffff;
-  font-family: system-ui, sans-serif;
+  min-height: 100vh;
+  min-height: 100dvh;
+  /* Full-width sky, content column of 480px centered. */
+  padding: 24px max(16px, calc((100% - 480px) / 2)) 32px;
+  color: #ffffff;
+  background: linear-gradient(180deg, #123a6b 0%, #1d5a9e 45%, #2a6cb0 100%);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  text-align: center;
 }
 .wx-city {
-  margin: 0 0 8px;
-  font-size: 1.5rem;
-  text-align: center;
+  margin: 8px 0 0;
+  font-size: 1.75rem;
+  font-weight: 500;
 }
 .wx-temperature {
   display: block;
   min-width: 44px;
   min-height: 44px;
-  margin: 0 auto 16px;
-  padding: 8px 24px;
+  margin: 0 auto;
+  padding: 0 24px;
   font: inherit;
-  font-size: 3.5rem;
-  color: #1f2328;
+  font-size: 6.5rem;
+  font-weight: 200;
+  line-height: 1.1;
+  color: #ffffff;
   background: none;
   border: none;
-  border-radius: 8px;
+  border-radius: 16px;
   cursor: default;
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
   touch-action: manipulation;
 }
-.wx-temperature:focus-visible {
-  outline: 3px solid #0b5cad;
+.wx-temperature:focus-visible,
+.wx-weather :focus-visible {
+  outline: 3px solid #ffffff;
   outline-offset: 2px;
 }
-.wx-forecast-heading {
-  margin: 16px 0 8px;
+.wx-current-condition {
+  margin: 0;
+  font-size: 1.25rem;
+}
+.wx-today-range {
+  margin: 4px 0 24px;
   font-size: 1.1rem;
+}
+.wx-card {
+  margin-top: 16px;
+  padding: 12px 16px;
+  text-align: left;
+  background: rgb(8 30 60 / 35%);
+  border: 1px solid rgb(255 255 255 / 25%);
+  border-radius: 18px;
+}
+.wx-card-heading,
+.wx-forecast-heading {
+  margin: 0 0 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.wx-hourly {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+}
+.wx-hour {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 0.9rem;
+}
+.wx-hour-temp {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.wx-icon {
+  font-size: 1.4rem;
 }
 .wx-forecast {
   margin: 0;
@@ -44,18 +94,22 @@
 }
 .wx-row {
   display: grid;
-  grid-template-columns: 1fr 1fr auto;
+  grid-template-columns: 6rem 1fr auto;
   gap: 8px;
   align-items: center;
-  min-height: 44px;
-  border-bottom: 1px solid #d0d7de;
+  min-height: 48px;
+  border-top: 1px solid rgb(255 255 255 / 25%);
 }
-.wx-condition {
-  color: #57606a; /* 6.3:1 on white */
+.wx-row:first-child {
+  border-top: none;
+}
+.wx-weekday {
+  font-weight: 600;
 }
 .wx-temps {
   display: flex;
   gap: 8px;
+  font-size: 0.875rem;
 }
 @media (prefers-reduced-motion: reduce) {
   .wx-weather,

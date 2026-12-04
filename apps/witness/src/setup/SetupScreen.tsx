@@ -47,15 +47,13 @@ export function SetupScreen({ vault, onComplete }: SetupScreenProps) {
   }
 
   return (
-    <main>
+    <main className="setup">
       <h1>Set up</h1>
-      <p>
-        To open the log, type your passcode and then press = on the calculator. This
-        explanation is shown only once.
+      <p className="setup-intro">
+        To open the log, type your passcode on the calculator and press =. There is no
+        recovery, so if you lose the passcode the data cannot be read.
       </p>
-      <p>There is no recovery. If you lose the passcode, the data cannot be read.</p>
-      <p>Export the vault from the log to keep a backup.</p>
-      <form onSubmit={handleSubmit} noValidate>
+      <form onSubmit={handleSubmit} noValidate className="setup-form">
         <div>
           <label htmlFor="setup-passcode">Passcode (6 or more digits)</label>
           <input
@@ -79,7 +77,7 @@ export function SetupScreen({ vault, onComplete }: SetupScreenProps) {
           />
         </div>
         <p role="alert">{message}</p>
-        <button type="submit" disabled={busy}>
+        <button type="submit" className="button-primary" disabled={busy}>
           Continue
         </button>
       </form>

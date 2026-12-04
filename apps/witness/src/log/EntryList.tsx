@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { VaultHandle } from '@crypt/core';
 import { loadEntriesOrdered } from './entryStore';
+import { formatTimestamp } from './formatTimestamp';
 import type { Entry } from './entryTypes';
 
 export interface EntryListProps {
@@ -45,8 +46,10 @@ export function EntryList({ vault, refreshKey }: EntryListProps) {
   return (
     <ul className="entry-list" aria-label="Entries, newest first">
       {state.entries.map((entry) => (
-        <li key={entry.id} className="entry-list-item">
-          <time dateTime={entry.timestamp}>{entry.timestamp}</time>
+        <li key={entry.id} className="entry-list-item entry-card">
+          <time className="entry-card-time" dateTime={entry.timestamp}>
+            {formatTimestamp(entry.timestamp)}
+          </time>
           <p className="entry-list-description">{entry.description}</p>
           {entry.location !== '' && (
             <p className="entry-list-location">Location: {entry.location}</p>
